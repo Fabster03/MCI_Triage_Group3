@@ -4,6 +4,7 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel}
+\usepackage{csquotes}
 
 % Seitenlayout
 \usepackage[a4paper,
@@ -33,59 +34,197 @@ bottom=2.5cm]{geometry}
 \setlength{\parskip}{0.5em}
 
 % Literaturverzeichnis
-\usepackage[
-    backend=biber,
-    style=ieee
-]{biblatex}
-
+\usepackage[backend=biber,style=vancouver]{biblatex}
 \addbibresource{references.bib}
 
 \title{Development of a simulated MCI Triage Trainer}
 \author{Luca Ackermann,	Fabio Duarte Farinha,	Athanasios Fountoulakis, \\
-	Lucie Hill,	Suraj Gupta }
+	Lucie Hill,	Suraj Gupta \\
+	Goup 03 }
 \date{20th January 2027}
 
-\usepackage[acronym]{glossaries}
-\makeglossaries
-
-\newacronym{mci}{MCI}{Mass Casualty Incident}
 
 \begin{document}
 	
-	\maketitle
+	\pagenumbering{gobble}
+	\maketitle	
 	\newpage
+	\pagenumbering{Roman}
+	\section*{Abbreviations}
+	%As you write them, please sort them alphabetically 
 	
-	\printglossary[type=\acronymtype,title=Abbreviations]
+	\begin{tabular}{ll}
+	\centering
+	iVR & immersive Virtual Reality \\
+	MCI & Mass Casualty Incident \\
+	START & simple triage and rapid treatment \\
+	VR & Virtual Reality \\
+	\end{tabular}
+	
 	\newpage
+	\section*{Tables}
 	
+	\begin{tabular}{ll}
+		\centering
+		Table \ref{tab:SLRreqs} & System Level Requirements \\
+		Table \ref{tab:SIMreqs} & Simulation Requirements \\
+	\end{tabular}
+	
+	\newpage
+	\section*{Figures}
+	\begin{tabular}{ll}
+		\centering
+		Figure \ref{fig:triage} & Overview of common priority groups in triage \\
+		Figure \ref{fig:stake} & Stakeholder Analysis \\
+		Figure \ref{fig:vmodel} & Example of the v-model\\
+	\end{tabular}
+	
+	\newpage
 	\tableofcontents
 	\newpage
 	
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
 	\section{Introduction}
-	\subsection{Mass Casualty Incident Triage Training - The medical problem}
-	A \gls{mci} is an event 
+	\subsection{The medical problem}
+	A mass casualty incident (MCI) is an event where a the capacity of the local medical resources are overwhelmed by a sudden flood of patients. This can result in preventable mortality and morbidity. \cite{who26} \\
+	In this scenario the medical first responders need to quickly assess the patients and coordinate who is helped first and who can wait. To achieve this they follow a primary triage method, that color-codes the severity of the patients injuries. Figure \ref{fig:triage} shows the common priority groups the patients are sorted into during primary triage. \cite{triage} \\
 	
-	\section{Methodik}
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\textwidth]{triage.jpg}
+		\caption{Overview of common priority groups in triage}
+		\label{fig:triage}
+	\end{figure}
 	
-	Beispiel einer Formel:
+	We differentiate between primary, secondary and tertiary triage. Primary triage is used in the field and is used to answer the question who is treated on scene first (triage sieve) and who is transported first (triage sort). \cite{triage}\\
+	There are many different protocols for triage. The most common ones are \textit{simple triage and rapid treatment} (START) and its variations.\\
+	As MCI events are happening suddenly and rarely, medical personnel have problem training for them. \\
+	The problem with training for MCI events is the lack of realism in theoretical training, like studying or taking classes. Realistic training events with patient-actors are expensive and difficult to coordinate. Therefore, training opportunities occur rarely. This is why there is a need for immersive Virtual reality (iVR) training simulations. In theory, these simulated training sessions are increasing the capabilities of medical personnel in MCI triage. \cite{baetzner25}
+	
+	
+	\subsection{Literature research}
+	One of our key studies in the preparation of the development process was a study by Baetzner et al. at the University of Heidelberg. This study concentrates on the training effect the training for MCI triage has. \\
+	To measure the training effect, performance indicators need to be evaluated as examined in the paper with the title “Mass Casualty Incident Training in Immersive Virtual Reality: Quasi-Experimental Evaluation of Multimethod Performance Indicators”. \cite{baetzner25}
+	
+	\subsection{Framework for the development}
+	%Users: Medical Personnel
+	%Setting of use: 
+	%Current Workflow:
+	%Need: 
+	%Intended Benefit
+	%Boundaries
+	\newpage
+	
+	\section{Stakeholder analysis}
+	A stakeholder analysis is --- \cite{stakes} \\
+	%Stakeholder Analysis
+	Many parties have interest in a MCI triage trainer. The following groups are classed as stakeholders.\\
+	\textbf{Medical First Responders} \\
+	Medical First Responders are the target group of the MCI triage trainer. They, as trainees, decide whether the product is good. They want to train for MCI events to be prepared in case of emergency and they are the one who are ultimately using the product. \\
+	%First Responders – high power, high interest – 
+	\textbf{Medical Institution Representative} \\
+	The representatives of medical institutions like rescue stations, ambulance stations and hospitals are deciding whether to fund the MCI triage trainer. The rely on the feedback of the trainees for the quality of the product but ultimately decide whether to invest in it or not. \\ 
+	%Medical Institution representatives – high power, low interest – lower interest, because they are not the users and rely on the users feedback, high power, because they decide which product is invested in/bought
+	\textbf{The Public} \\
+	The public wants medical personnel to help in case of emergency. MCI events are such a case. They are not really sure what goes into the training of medical first responders and many don't even know what triage is, but they want them to be prepare non the less. \\
+		%The public – low power, low interest – the public wants the first responders to be properly training in case of an mci. They should be informed about the product, but don’t need to be involved in the development process
+	Figure \ref{fig:stake} shows the stakeholders sorted into the analysis diagram. 
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\textwidth]{StakeholderAnalysis.png}
+		\caption{Stakeholder Analysis}
+		\label{fig:stake}
+	\end{figure}
+	They are sorted according to their level of interest and power, regarding the project. 
+	
+	\newpage
+	\section{Requirements}
+	\subsection{Requirement structure}
+	To have a better overview over the Requirements, they are sorted into different levels. \\
+	The top level are the system level requirements. To distinguish them even faster, their ID starts with SLR. The system means the MCI triage trainer as a whole in this context. \\
+	After the system level comes the simulation level. The simulation means the simulated setting in this context. The ID of these requirements start with SIM. \\
+	The struc
+	A trainee is the user of the MCI triage trainer.
+	
+	\subsection{Requirements}
+	Table \ref{tab:SLRreqs} show the system level requirements. \\
+	\begin{table}[htpb]
+		\centering
+		\caption{System Level Requirements}
+		\label{tab:SLRreqs}
+		\begin{tabular}{| l | l |}
+		\hline
+		\textbf{ID} & \textbf{Requirement}  \\ [0.5ex] 
+		\hline \hline
+		 SLR-01 & The system shall include a time assessment. \\ \hline
+		 SLR-02 & The system shall log the trainees actions. \\ \hline
+		 SLR-03 & The system shall present a car-crash MCI.  \\ \hline
+		  SLR-04 & The system shall be able to produce sound. \\ \hline
+		 SIM-01 & The simulation shall include 5 different Patients. \\ \hline	
+		\end{tabular}
+	\end{table}
+	\\
+	Table \ref{tab:SIMreqs} show the simulation level requirements. \\
+	\begin{table}[htpb]
+		\centering
+		\caption{Simulation Requirements}
+		\label{tab:SIMreqs}
+		\begin{tabular}{| l | l |}
+			\hline
+			\textbf{ID} & \textbf{Requirement}  \\ [0.5ex] 
+			\hline \hline
+			SIM-01 & The simulation shall include 5 different Patients. \\ \hline
+			SIM-02 & The simulation shall include one patient for every triage colour. \\\hline	
+		\end{tabular}
+	\end{table}
+	\subsection{Decision explanation}
+	
+	
+	%Beispiel einer Formel:
 	
 	%\begin{equation}
 	%	f(x)=x^2+\sin(x)
 	%\end{equation}
-	
-	\section{Ergebnisse}
+	\newpage
+	\section{Implementation}
 	
 	%	\begin{figure}[h]
 		%		\centering
 		%		\includegraphics[width=0.7\linewidth]{bild.png}
 		%		\caption{Beispielabbildung}
 		%	\end{figure}
-	
-	\section{Fazit}
-	
-	Zusammenfassung der Ergebnisse.
-	
+		
 	\newpage
+	\section{Testing}
+	Testing is necessary to make sure that every requirement is fulfilled. Therefore Requirements and Testing are closely connected. A common model to show the levels of the requirements and their connection to the tests in software development and especially in the development of medical devices is the V-Model, as shown in figure \ref{fig:vmodel}. \cite{iapm}
+	
+		\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.8\textwidth]{vmodel.jpg}
+		\caption{Example of the v-model}
+		\label{fig:vmodel}
+	\end{figure}
+	
+	Testing is taking the reversed route from the development before. First only small units are tested and the tests grow larger, until they envelope the entire system. \\
+	
+	To show the entire model for every requirement would be far to large, which is why the following figure will only show the v-model for one branch. 
+	\newpage
+	\section{Outlook}
+	
+	If the project would be developed further, there are several steps that would need to be taken. 
+	
+
+
+	\newpage
+	\clearpage
+	\pagenumbering{gobble}
 	\printbibliography
 	
+	\newpage
+	\pagenumbering{roman}
+	\section*{Addendum}
+	\subsection*{AI declaration}
+	During the implementation of the project, the authors used Claude (Anthropic) to assist with the built of the MCI triage trainer prototype. All outputs were reviewed, verified, and edited by the authors, who take full responsibility for the final content.
 \end{document}
