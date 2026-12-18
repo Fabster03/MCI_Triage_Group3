@@ -52,3 +52,16 @@ Unfallschäden an Bus und PKW mit dem Deform-Package (Details in der Haupt-READM
 - Accuracy = korrekt / alle Patienten; Unter-/Übertriage-Rate = Anteil an triagierten Patienten.
 - Protokolltreue: Alle Schritte des START-Referenzpfads wurden vor dem Taggen geprüft
   (Perfusion zählt per Radialispuls *oder* Rekapillarisierungszeit).
+
+## Kommunikation (Funkmeldung, Prototyp)
+
+- Testszene: `Assets/Scenes/CommunicationScene.unity` (Desktop-Canvas, noch nicht in der MainScene / nicht in VR).
+- `CommunicationScorer` bewertet eine getippte Meldung deterministisch mit 0–10 Punkten:
+  Patienten-ID (2), Triage-Kategorie (2), bis zu 2 Befunde (je 1), Anforderung (2), Kürze (2 bei ≤ 15 Wörtern, 1 bei ≤ 30).
+  Ein Wort (≥ 3 Buchstaben), das 3× oder öfter vorkommt, gilt als Gaming → 0 Punkte.
+- Stichwörter zählen nur als ganze Wörter („red“ trifft nicht „required“); überlappende Stichwörter
+  werden einmal gezählt, längstes zuerst („not breathing“ = ein Befund). Listen sind im Inspector editierbar.
+- `CommunicationUI` verbindet Eingabefeld, Senden-Button und Feedback-Text. `scoreText` ist optional;
+  ohne eigenes Feld steht die Punktzahl über dem Feedback.
+- Ergebnis wird bisher nur per `Debug.Log` ausgegeben, noch nicht im `EventLog`/`TriageEvaluator`.
+- Tests: `Tests/EditMode/CommunicationScorerTests.cs`.

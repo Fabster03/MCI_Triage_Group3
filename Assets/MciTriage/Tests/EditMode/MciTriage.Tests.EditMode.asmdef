@@ -4,7 +4,8 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "MciTriage.Core"
+        "MciTriage.Core",
+        "MciTriage.Runtime"
     ],
     "includePlatforms": [
         "Editor"
