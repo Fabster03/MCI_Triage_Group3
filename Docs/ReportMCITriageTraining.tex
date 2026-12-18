@@ -57,6 +57,7 @@ bottom=2.5cm]{geometry}
 	\centering
 	iVR & immersive Virtual Reality \\
 	MCI & Mass Casualty Incident \\
+	MFR & Medical First Responder \\
 	START & simple triage and rapid treatment \\
 	VR & Virtual Reality \\
 	\end{tabular}
@@ -99,7 +100,7 @@ bottom=2.5cm]{geometry}
 	\end{figure}
 	
 	We differentiate between primary, secondary and tertiary triage. Primary triage is used in the field and is used to answer the question who is treated on scene first (triage sieve) and who is transported first (triage sort). \cite{triage}\\
-	In this documentation, triage refers to primary triage. \\
+	In this documentation, triage refers to primary triage, as that is the target scenario. \\
 	There are many different protocols for triage. The most common ones are \textit{simple triage and rapid treatment} (START) and its variations.\\
 	As MCI events are happening suddenly and rarely, medical personnel have problem training for them. \\
 	The problem with training for MCI events is the lack of realism in theoretical training, like studying or taking classes. Realistic training events with patient-actors are expensive and difficult to coordinate. Therefore, training opportunities occur rarely. This is why there is a need for immersive Virtual reality (iVR) training simulations. In theory, these simulated training sessions are increasing the capabilities of medical personnel in MCI triage. \cite{baetzner25}
@@ -108,14 +109,36 @@ bottom=2.5cm]{geometry}
 	\subsection{Literature research}
 	One of our key studies in the preparation of the development process was a study by Baetzner et al. at the University of Heidelberg. This study concentrates on the training effect the training for MCI triage has. \\
 	To measure the training effect, performance indicators need to be evaluated as examined in the paper with the title “Mass Casualty Incident Training in Immersive Virtual Reality: Quasi-Experimental Evaluation of Multimethod Performance Indicators”. \cite{baetzner25}
+	% Important to outline what design decision we took from this 
+	
 	
 	\subsection{Framework for the development}
-	%Users: Medical Personnel
-	%Setting of use: 
-	%Current Workflow:
-	%Need: 
-	%Intended Benefit
-	%Boundaries
+	To conclude the introductory phase of the project, there are a few points that need to be made clear and regarded during the other stages of the development. \\
+	\textbf{User} \\
+	The user of the intended MCI triage trainer are medical first responders (MFR). That are trained medical professionals, with a background in first aid and ambulance services. The trainees are expected to have medical training and know what MCI and triage is on a basic level. \\
+	\textbf{Setting of use} \\
+	The MCI triage trainer is to be used in a training setting. The trainees are at their base station or in a hospital and use a VR headset to enter the simulated situation. They are eager to learn and will be getting a small introduction to the used MCI triage protocol, but there won't be any instruction regarding first aid or how to perform basic tests on patients, to determine their health status.\\ 
+	\textbf{Current Workflow} \\
+	At the moment there are different ways to train for MCI triage.\\
+	There are theoretical training sessions, where the trainees learn what the different protocols there are and what to do in a MCI case. In these training settings, there might even be small role play to enhance the learning effect. \\
+	On a bigger scale there are realistic training sessions with actors. \\
+	In that case, a training day is planned, where actors play patients at an MCI event. The trainees don't know what is coming their way, while the actors have a script and sometimes even make-up and props to help them present a situation. \\
+	The trainees are followed around and assessed about their actions. The assessors are not to interfere with the scene at all. \\
+	This type of training is very expensive, even if the actors are volunteers. The whole scene needs to be planned out at a site and many helpers are required to make the whole thing come to live. They don't happen often. \\
+	\textbf{Need} \\
+	The paragraph about current workflow above already illustrates the need for immersive virtual reality triage training. It give trainees the opportunity to train more often and be more prepared for MCI events as a result. \\
+	\textbf{Intended benefit} \\
+	The MCI triage trainer should increase the trainees skills regarding primary triage. It should also make them more efficient in a catastrophic situation. \\
+	This can prevent loss of life, which is the ultimate goal in medicine. \\
+	\textbf{Boundaries} \\
+	Two types of boundaries need to be distinguished:
+	\begin{itemize}
+		\item The boundaries of MCI triage training
+		\item The boundaries of this prototype
+	\end{itemize}
+	The boundaries of the MCI triage trainer are... \\
+	\\
+	The boundaries of the prototype...
 	\newpage
 	
 	\section{Stakeholder analysis}
@@ -162,7 +185,7 @@ bottom=2.5cm]{geometry}
 		 SLR-01 & The system shall include a time assessment. \\ \hline
 		 SLR-02 & The system shall log the trainees actions. \\ \hline
 		 SLR-03 & The system shall present a car-crash MCI.  \\ \hline
-		  SLR-04 & The system shall be able to produce sound. \\ \hline
+		 SLR-04 & The system shall be able to produce sound. \\ \hline
 		 SIM-01 & The simulation shall include 5 different Patients. \\ \hline	
 		\end{tabular}
 	\end{table}
@@ -183,22 +206,15 @@ bottom=2.5cm]{geometry}
 	\subsection{Decision explanation}
 	
 	
-	%Beispiel einer Formel:
 	
-	%\begin{equation}
-	%	f(x)=x^2+\sin(x)
-	%\end{equation}
 	\newpage
 	\section{Implementation}
-	
-	%	\begin{figure}[h]
-		%		\centering
-		%		\includegraphics[width=0.7\linewidth]{bild.png}
-		%		\caption{Beispielabbildung}
-		%	\end{figure}
+	%Define the architecture, data flow, interaction design, AI role, failure modes, testing approach, and MVP. Implement the central end-to-end workflow rather than stopping at mock-ups, process diagrams, or a project plan. The prototype may use synthetic data and simplified interfaces, but it must allow the team to exercise the main scenario, record the relevant outputs, and evaluate at least one important technical or user assumption.	
+
 		
 	\newpage
 	\section{Testing}
+	\subsection{The basics of testing}
 	Testing is necessary to make sure that every requirement is fulfilled. Therefore Requirements and Testing are closely connected. A common model to show the levels of the requirements and their connection to the tests in software development and especially in the development of medical devices is the V-Model, as shown in figure \ref{fig:vmodel}. \cite{iapm}
 	
 		\begin{figure}[htbp]
@@ -210,10 +226,12 @@ bottom=2.5cm]{geometry}
 	
 	Testing is taking the reversed route from the development before. First only small units are tested and the tests grow larger, until they envelope the entire system. \\
 	
-	To show the entire model for every requirement would be far to large, which is why the following figure will only show the v-model for one branch. 
+	To show the entire model for every requirement would be far to large, which is why the following figure will only show the v-model for one branch. \\
+	\subsection{User testing}
+	
 	\newpage
 	\section{Outlook}
-	
+	%Discuss limitations, risks, generalisability, ethical considerations, and realistic future work.
 	If the project would be developed further, there are several steps that would need to be taken. 
 	
 
