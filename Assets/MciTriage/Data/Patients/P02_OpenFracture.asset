@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patientId: P02
   displayName: Patient 2
-  description: 'Female, approx. 58. Sitting next to the bus, open lower-leg fracture with steady bleeding, in pain, answers questions.'
+  description: 'Female, approx. 58. Lying next to the bus, open lower-leg fracture with steady bleeding, in pain, answers questions.'
   initialFindings:
     canWalk: 0
     isBreathing: 1
