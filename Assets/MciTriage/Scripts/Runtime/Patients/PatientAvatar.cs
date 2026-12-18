@@ -130,7 +130,8 @@ namespace MciTriage.Runtime
                 // The animation drives the pose; it starts with the scenario and stops on its last frame.
                 characterAnimator.speed = session != null ? 1f : 0f;
                 var state = characterAnimator.GetCurrentAnimatorStateInfo(0);
-                _standing = state.IsName("StandUp") ? Mathf.Clamp01(state.normalizedTime) : 1f;
+                _standing = state.IsName("StandUp") ? Mathf.Clamp01(state.normalizedTime)
+                    : state.IsName("Lying") ? 0f : 1f; // lying patients keep the label low
             }
             else
             {
