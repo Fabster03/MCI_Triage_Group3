@@ -161,7 +161,6 @@ MonoBehaviour:
   - patient 3
   - patient 4
   - patient 5
-  - patient
   triageKeywords:
   - red
   - yellow
@@ -456,7 +455,7 @@ MonoBehaviour:
   messageInput: {fileID: 1658897215}
   sendButton: {fileID: 1504940293}
   feedbackText: {fileID: 327482991}
-  scoreText: {fileID: 327482991}
+  scoreText: {fileID: 0}
 --- !u!114 &507944338
 MonoBehaviour:
   m_ObjectHideFlags: 0
