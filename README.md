@@ -75,7 +75,8 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `2a36dba` | **Kommunikations-Prototyp** (eigene Testszene, Funkmeldung mit 0–10 Punkten) |
 | `49cd61e` | **Charakter P02** mit offener Unterschenkelfraktur, Blutlache |
 | `fc3fc89` | **Sound (SLR-04):** Tunnel-Ambiente, Sirene, zischendes Auto, Atemgeräusche nach Atemfrequenz, Patientenrufe, UI-Töne. **Nutzertest:** Teilnehmer-ID und Übung/Test auf der Tafel, `sessions_summary.csv`, Testprotokoll und Fragebogen in `Docs/UserTest/` |
-| *neu* | **Debriefing-Dashboard:** Tafel mit zwei Seiten (Setup / Debriefing); nach FINISH Kennzahlen, Tabelle pro Patient (eigene vs. richtige Farbe, Ergebnis, Entscheidungszeit, übersprungene START-Schritte), Reihenfolge und Lernhinweise |
+| `029c50c` | **Debriefing-Dashboard:** Tafel mit zwei Seiten (Setup / Debriefing); nach FINISH Kennzahlen, Tabelle pro Patient (eigene vs. richtige Farbe, Ergebnis, Entscheidungszeit, übersprungene START-Schritte), Reihenfolge und Lernhinweise |
+| *neu* | **Szenen-Layout:** Patienten um PKW und Bus verteilt (Suchen nötig), Collider an Bus und PKW, Augenhöhe im Simulator 1,67 m statt 1,48 m; Menü *MCI Triage → Apply Scene Layout* |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -149,14 +150,17 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 
 | | Beschreibung | Schlüsselbefund | START |
 |---|---|---|---|
-| P01 | Mann ~35, läuft herum, stark blutende Kopfplatzwunde | gehfähig | 🟢 Grün (Falle für Übertriage) |
+| P01 | Mann ~35, Fahrer des PKW, läuft neben seinem Auto herum, stark blutende Kopfplatzwunde | gehfähig | 🟢 Grün (Falle für Übertriage) |
 | P02 | Frau ~58, offene Unterschenkelfraktur, blutet | AF 24, Puls tastbar, folgt Aufforderungen | 🟡 Gelb → 🔴 Rot nach 150 s, **außer Blutung wurde gestillt** |
 | P03 | Busfahrer ~45, Thoraxtrauma | AF 36/min | 🔴 Rot |
-| P04 | Frau ~22, reglos, keine sichtbare Atmung | atmet erst nach Atemwege freimachen | 🔴 Rot |
+| P04 | Frau ~22, hinten aus dem Bus geschleudert, liegt reglos hinter dem Heck, keine sichtbare Atmung | atmet erst nach Atemwege freimachen | 🔴 Rot |
 | P05 | Mann ~70, eingeklemmt, schweres Kopftrauma | atmet auch nach Freimachen nicht | ⚫ Schwarz |
 
-> P05 ist laut Beschreibung „unter der Front des PKW eingeklemmt“, liegt in der Szene aber ca. 2 m vom Auto
-> entfernt → Position oder Beschreibung anpassen.
+**Wo sie liegen** (Menü *MCI Triage → Apply Scene Layout*, Positionen in `SceneLayoutTool.cs`): Zwei am PKW –
+P01 steht rechts neben dem Auto, P05 liegt eingeklemmt unter der linken Front. Drei am Bus – P03 links neben
+dem Bus, P02 rechts daneben (vom Start aus hinter dem Auto verdeckt), P04 hinter dem Heck. Man sieht also nicht
+alle auf einen Blick und muss um die Fahrzeuge herumgehen. Bus und PKW haben Box-Collider, man kann nicht
+mehr durch sie hindurchlaufen.
 
 **Werte ändern:** In Unity eine Datei in `Assets/MciTriage/Data/Patients/` anklicken → Inspector.
 **Neuer Patient:** Rechtsklick → *Create → MCI Triage → Patient*, dann im Szenario `TunnelBusCrash` eintragen.
@@ -235,6 +239,9 @@ Unity → *Window → General → Test Runner*
 
 ## Wichtige Hinweise fürs Team
 
+- **Layout nach Merge oder Neubau:** Menü *MCI Triage → Apply Scene Layout* setzt Patientenpositionen, Fahrzeug-Collider
+  und Augenhöhe erneut (danach Szene speichern). Bei einem Merge-Konflikt in `MainScene.unity` kann man die andere
+  Version übernehmen und das Menü einfach noch einmal ausführen.
 - **Platzhalter-Szene neu bauen:** Menü *MCI Triage → Build Placeholder Incident* baut Controller, Tafel und
   Patienten unter `MCI_Incident` neu (mit Rückfrage). Die Gruppe **`Vehicles` bleibt erhalten** (Modelle +
   Deformation); manuelle Änderungen an Patienten und Tafel gehen verloren.
@@ -273,7 +280,8 @@ Unity → *Window → General → Test Runner*
 - [x] Tunnel-Collider (Boden + Wände) aktiviert
 - [x] Echte Fahrzeugmodelle mit Unfallschäden (Deform)
 - [ ] Charaktermodelle für P02–P05 (P01 ist fertig)
-- [ ] P05 zum Auto legen oder Beschreibung anpassen
+- [x] Patienten um PKW und Bus verteilt (P05 liegt jetzt unter dem Auto), Fahrzeug-Collider, Augenhöhe 1,67 m
+- [ ] P01 ist mit Skalierung 1,19 ca. 1,94 m groß – ggf. auf ~1,10 (≈ 1,80 m) reduzieren
 - [ ] Felgen am PKW-Modell sitzen ca. 30 cm neben den Reifen (im Original-Import) – prüfen
 - [ ] Repo-Hygiene: `patients/` im Root (ZIP + FBX-Duplikate, 19 MB), `.DS_Store`-Dateien, `.vscode/`;
       Fahrzeugmodelle nach `Assets/MciTriage/Art/` verschieben (in Unity!)
