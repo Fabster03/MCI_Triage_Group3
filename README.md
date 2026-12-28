@@ -74,7 +74,8 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `14090e9` | **Unfallschaden:** Auto zurückgesetzt (Lücke zum Bus), eingedrückte Fronten an Bus und Auto per Deform, Platzhalter-Quader entfernt |
 | `2a36dba` | **Kommunikations-Prototyp** (eigene Testszene, Funkmeldung mit 0–10 Punkten) |
 | `49cd61e` | **Charakter P02** mit offener Unterschenkelfraktur, Blutlache |
-| *neu* | **Sound (SLR-04):** Tunnel-Ambiente, Sirene, zischendes Auto, Atemgeräusche nach Atemfrequenz, Patientenrufe, UI-Töne. **Nutzertest:** Teilnehmer-ID und Übung/Test auf der Tafel, `sessions_summary.csv`, Testprotokoll und Fragebogen in `Docs/UserTest/` |
+| `fc3fc89` | **Sound (SLR-04):** Tunnel-Ambiente, Sirene, zischendes Auto, Atemgeräusche nach Atemfrequenz, Patientenrufe, UI-Töne. **Nutzertest:** Teilnehmer-ID und Übung/Test auf der Tafel, `sessions_summary.csv`, Testprotokoll und Fragebogen in `Docs/UserTest/` |
+| *neu* | **Debriefing-Dashboard:** Tafel mit zwei Seiten (Setup / Debriefing); nach FINISH Kennzahlen, Tabelle pro Patient (eigene vs. richtige Farbe, Ergebnis, Entscheidungszeit, übersprungene START-Schritte), Reihenfolge und Lernhinweise |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -171,6 +172,12 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 - **Unnötige Untersuchungen** (z. B. Herzfrequenz, SpO₂ – nicht Teil von START)
 - **Reihenfolge** der Triage und **versäumte Re-Triage** (Patient hat sich nach dem Taggen verschlechtert)
 
+**Debriefing auf der Tafel:** Nach FINISH (oder Zeitablauf) wechselt die Tafel automatisch auf die Seite
+*Debriefing*: vier Kennzahlen (richtig getaggt, kritische Untertriage, benötigte Zeit, Protokolltreue), pro Patient
+die eigene neben der richtigen Farbe, das Ergebnis, die Entscheidungszeit als Balken (orange = über der Zielzeit
+von 60 s) und die übersprungenen START-Schritte, dazu die Triage-Reihenfolge und bis zu vier Lernhinweise
+(`DebriefNotes`, wichtigster zuerst). Der Button rechts oben wechselt zurück zur Seite *Setup* (Teilnehmer-ID).
+
 ---
 
 ## Sound
@@ -216,9 +223,9 @@ eigene Fragen).
 
 Unity → *Window → General → Test Runner*
 
-- **EditMode (57 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
+- **EditMode (61 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
   Protokolltreue; Communication-Scorer; Sound-Generator (Länge, Schleifen ohne Knacken, Sirenen-Verlauf);
-  Zusammenfassungs-CSV
+  Zusammenfassungs-CSV; Lernhinweise im Debriefing
 - **PlayMode (4 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
   FINISH, prüft den Report; `PatientWalkTests` prüft die Geh-Animation des P01-Charakters;
   `SoundAndUserTestTests` prüft Sound in der Szene (Atmung folgt den Befunden, Rufe nur bei ansprechbaren Patienten)
@@ -255,7 +262,7 @@ Unity → *Window → General → Test Runner*
 | Patientenkarten mit Vitalwerten | ✅ Untersuchungsmenü pro Patient |
 | Zeitgesteuerte Triage-Entscheidungen | ✅ Zeitlimit 5 min, Zeit pro Patient |
 | Event-Logging | ✅ zentrales Log, CSV-Export |
-| Ergebnis-Dashboard | 🟡 Text-Report auf der Tafel; grafisches Dashboard fehlt |
+| Ergebnis-Dashboard | ✅ Debriefing-Seite auf der Tafel (Kennzahlen, Tabelle pro Patient, Reihenfolge, Lernhinweise) |
 | Zustandsänderungen | ✅ P02 verschlechtert sich (Erweiterung) |
 
 ## Offene Punkte / nächste Schritte
@@ -270,7 +277,7 @@ Unity → *Window → General → Test Runner*
 - [ ] Felgen am PKW-Modell sitzen ca. 30 cm neben den Reifen (im Original-Import) – prüfen
 - [ ] Repo-Hygiene: `patients/` im Root (ZIP + FBX-Duplikate, 19 MB), `.DS_Store`-Dateien, `.vscode/`;
       Fahrzeugmodelle nach `Assets/MciTriage/Art/` verschieben (in Unity!)
-- [ ] Grafisches Ergebnis-Dashboard (Debriefing)
+- [x] Grafisches Ergebnis-Dashboard (Debriefing)
 - [ ] Patientenwerte fachlich prüfen / mit Quelle belegen
 - [x] Teilnehmer-ID vor Start eingeben (für die Evaluation)
 - [x] NASA-TLX- und Usability-Fragebogen (`Docs/UserTest/`, auf Papier oder als Online-Formular)

@@ -80,7 +80,18 @@ namespace MciTriage.Tests
             Assert.IsFalse(controller.IsRunning);
             Assert.IsNotNull(controller.LastReport);
             Assert.AreEqual(2, controller.LastReport.CorrectCount);
-            Assert.IsTrue(Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Any(t => t.text.StartsWith("Scenario tunnel_bus_crash")));
+
+            // Debriefing replaces the setup page; the page button switches back and forth.
+            var board = Object.FindFirstObjectByType<ScenarioBoard>();
+            Assert.IsTrue(board.IsDebriefShown);
+            var shown = Object.FindObjectsByType<Text>(FindObjectsSortMode.None).Select(t => t.text).ToList();
+            CollectionAssert.Contains(shown, "2/5");
+            CollectionAssert.Contains(shown, "Not tagged");
+            Assert.IsTrue(shown.Any(s => s.StartsWith("• Not tagged: P02, P04, P05")));
+            FindButton("Setup").onClick.Invoke();
+            Assert.IsFalse(board.IsDebriefShown);
+            FindButton("Debriefing").onClick.Invoke();
+            Assert.IsTrue(board.IsDebriefShown);
         }
     }
 }

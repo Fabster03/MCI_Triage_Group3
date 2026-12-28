@@ -25,6 +25,8 @@ namespace MciTriage.Runtime
         [SerializeField] private bool writeFilesOnEnd = true;
         [SerializeField] private float targetSecondsPerPatient = 60f;
 
+        public float TargetSecondsPerPatient => targetSecondsPerPatient;
+
         [Header("Events (for UI wiring)")]
         public UnityEvent onScenarioStarted;
         public UnityEvent onScenarioEnded;
