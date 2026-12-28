@@ -58,11 +58,11 @@ namespace MciTriage.Tests
         public void SirenEnvelope_ApproachesHoldsAndLeaves()
         {
             Assert.AreEqual(0f, ProceduralAudio.SirenEnvelope(0));
-            Assert.AreEqual(0f, ProceduralAudio.SirenEnvelope(19));
-            Assert.AreEqual(0.5f, ProceduralAudio.SirenEnvelope(35), 0.01f);
-            Assert.AreEqual(1f, ProceduralAudio.SirenEnvelope(60));
-            Assert.AreEqual(0f, ProceduralAudio.SirenEnvelope(100));
-            Assert.AreEqual(1f, ProceduralAudio.SirenEnvelope(60 + 150), "repeats every 150 s");
+            Assert.AreEqual(0f, ProceduralAudio.SirenEnvelope(4));
+            Assert.AreEqual(0.5f, ProceduralAudio.SirenEnvelope(15), 0.01f);
+            Assert.AreEqual(1f, ProceduralAudio.SirenEnvelope(30));
+            Assert.AreEqual(0f, ProceduralAudio.SirenEnvelope(80));
+            Assert.AreEqual(1f, ProceduralAudio.SirenEnvelope(30 + 120), "repeats every 120 s");
         }
 
         [Test]

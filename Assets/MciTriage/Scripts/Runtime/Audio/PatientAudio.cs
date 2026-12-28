@@ -40,13 +40,13 @@ namespace MciTriage.Runtime
             _avatar = avatar;
             _rng = new System.Random(avatar.PatientId.GetHashCode());
 
-            _breath = SceneAudio.CreateSource("Breath", transform, null, 0.7f, spatial: true, loop: true);
-            _breath.minDistance = 0.3f;
-            _breath.maxDistance = 2.5f; // trainee has to come close
+            _breath = SceneAudio.CreateSource("Breath", transform, null, 1f, spatial: true, loop: true);
+            _breath.minDistance = 0.6f;
+            _breath.maxDistance = 4f; // audible once you stand next to the patient, clearest when kneeling
 
             _voice = SceneAudio.CreateSource("Voice", transform, null, 1f, spatial: true, loop: false);
             _voice.rolloffMode = AudioRolloffMode.Logarithmic;
-            _voice.minDistance = 1.5f;
+            _voice.minDistance = 3f; // calls for help carry through the tunnel
             _voice.maxDistance = 30f;
 
             _voiceLines = Resources.LoadAll<AudioClip>($"{VoiceResourceFolder}/{avatar.PatientId}");

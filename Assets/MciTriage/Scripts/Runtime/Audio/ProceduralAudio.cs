@@ -107,10 +107,10 @@ namespace MciTriage.Runtime
             return Normalize(data, 0.8f);
         }
 
-        /// <summary>Siren volume (0..1) over scenario time: the ambulance approaches, stays and drives off, every 150 s.</summary>
+        /// <summary>Siren volume (0..1) over scenario time: from 5 s on the ambulance approaches, stays and drives off, every 120 s.</summary>
         public static float SirenEnvelope(double scenarioSeconds)
         {
-            const double start = 20, rise = 30, hold = 20, fall = 15, period = 150;
+            const double start = 5, rise = 20, hold = 25, fall = 15, period = 120;
             if (scenarioSeconds < start) return 0f;
             double t = (scenarioSeconds - start) % period;
             if (t < rise) return (float)(t / rise);

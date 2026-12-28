@@ -78,7 +78,8 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `029c50c` | **Debriefing-Dashboard:** Tafel mit zwei Seiten (Setup / Debriefing); nach FINISH Kennzahlen, Tabelle pro Patient (eigene vs. richtige Farbe, Ergebnis, Entscheidungszeit, übersprungene START-Schritte), Reihenfolge und Lernhinweise |
 | `1d5e2b2` | **Szenen-Layout:** Patienten um PKW und Bus verteilt (Suchen nötig), Collider an Bus und PKW, Augenhöhe im Simulator 1,67 m statt 1,48 m; Menü *MCI Triage → Apply Scene Layout* |
 | `ee58db2` | **Feinschliff:** Tafel blickdicht und rechts vom Start (verdeckt nicht mehr P01), Patienten-Labels erst ab 4,5 m Nähe |
-| *neu* | **Kopf-Kollision:** auch WASD im Simulator und echtes Laufen im Raum führen nicht mehr durch Bus, PKW und Tunnelwände |
+| `c014353` | **Kopf-Kollision:** auch WASD im Simulator und echtes Laufen im Raum führen nicht mehr durch Bus, PKW und Tunnelwände |
+| *neu* | **Sound-Mix:** Rauschen am PKW deutlich leiser und gedämpft (nur noch nah am Auto), Sirene ab 5 s statt 20 s, Atmung bis 4 m, Rufe tragen weiter |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -198,9 +199,9 @@ keine Audiodateien mit Lizenzfragen. Die Szene muss dafür nicht geändert werde
 | Geräusch | Wo | Verhalten |
 |---|---|---|
 | Tunnel-Ambiente | überall (2D) | tiefes Rauschen + Lüftungsbrummen, Dauerschleife |
-| Sirene (Martinshorn) | überall (2D), gedämpft | ab 20 s nach START: kommt näher, bleibt, fährt weg; alle 150 s |
-| Zischen | am PKW (3D) | Kühler/Kühlwasser, hörbar bis ca. 12 m |
-| Atmung | am Patienten (3D) | Schleife mit der **aktuellen Atemfrequenz** (P03: 36/min), nur aus der Nähe hörbar (≤ 2,5 m). Keine Atmung = still; nach *Open airway* bei P04 schnarchende Atmung |
+| Sirene (Martinshorn) | überall (2D) | ab 5 s nach START: kommt näher (20 s), bleibt (25 s), fährt weg; alle 120 s |
+| Zischen | am PKW (3D), leise und gedämpft | Kühler/Kühlwasser, nur in der Nähe des Autos hörbar (bis ca. 6 m) |
+| Atmung | am Patienten (3D) | Schleife mit der **aktuellen Atemfrequenz** (P03: 36/min), hörbar, wenn man neben dem Patienten steht (≤ 4 m). Keine Atmung = still; nach *Open airway* bei P04 schnarchende Atmung |
 | Rufe | am Patienten (3D) | nur ansprechbare Patienten (P01–P03), zufällig alle 7–14 s; nach dem Taggen seltener |
 | UI | 2D | Klick bei jedem Button, Bestätigung beim Taggen, Piepton bei START, fallender Ton bei Ende |
 

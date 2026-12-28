@@ -14,9 +14,9 @@ namespace MciTriage.Runtime
     public class SceneAudio : MonoBehaviour
     {
         [SerializeField] private bool enableAudio = true;
-        [Range(0, 1)] [SerializeField] private float ambienceVolume = 0.35f;
-        [Range(0, 1)] [SerializeField] private float sirenMaxVolume = 0.18f;
-        [Range(0, 1)] [SerializeField] private float hissVolume = 0.25f;
+        [Range(0, 1)] [SerializeField] private float ambienceVolume = 0.2f;
+        [Range(0, 1)] [SerializeField] private float sirenMaxVolume = 0.3f;
+        [Range(0, 1)] [SerializeField] private float hissVolume = 0.08f;
         [Range(0, 1)] [SerializeField] private float uiVolume = 0.5f;
         [Tooltip("Where the car hisses. Empty = centre of the smallest vehicle in the 'Vehicles' group.")]
         [SerializeField] private Transform hissPoint;
@@ -49,11 +49,15 @@ namespace MciTriage.Runtime
             var hissAt = hissPoint != null ? hissPoint : FindCar();
             if (hissAt != null)
             {
-                _hiss = CreateSource("CarHiss", hissAt, ProceduralAudio.ToClip("CarHiss", ProceduralAudio.Hiss()),
+                // Not parented to the car: its model is scaled by about 100, and a scaled parent must not
+                // change where the sound sits or how far it carries.
+                _hiss = CreateSource("CarHiss", transform, ProceduralAudio.ToClip("CarHiss", ProceduralAudio.Hiss()),
                     hissVolume, spatial: true, loop: true);
-                _hiss.minDistance = 1f;
-                _hiss.maxDistance = 12f;
                 _hiss.transform.position = CenterOf(hissAt);
+                _hiss.minDistance = 1f;
+                _hiss.maxDistance = 6f; // a soft hiss you notice next to the car, not across the tunnel
+                // Dull the white noise: a leaking radiator, not a TV between stations.
+                _hiss.gameObject.AddComponent<AudioLowPassFilter>().cutoffFrequency = 1800f;
                 Debug.Log($"[MCI] Car hiss at {hissAt.name}");
             }
 
