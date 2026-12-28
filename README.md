@@ -77,7 +77,8 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `fc3fc89` | **Sound (SLR-04):** Tunnel-Ambiente, Sirene, zischendes Auto, Atemgeräusche nach Atemfrequenz, Patientenrufe, UI-Töne. **Nutzertest:** Teilnehmer-ID und Übung/Test auf der Tafel, `sessions_summary.csv`, Testprotokoll und Fragebogen in `Docs/UserTest/` |
 | `029c50c` | **Debriefing-Dashboard:** Tafel mit zwei Seiten (Setup / Debriefing); nach FINISH Kennzahlen, Tabelle pro Patient (eigene vs. richtige Farbe, Ergebnis, Entscheidungszeit, übersprungene START-Schritte), Reihenfolge und Lernhinweise |
 | `1d5e2b2` | **Szenen-Layout:** Patienten um PKW und Bus verteilt (Suchen nötig), Collider an Bus und PKW, Augenhöhe im Simulator 1,67 m statt 1,48 m; Menü *MCI Triage → Apply Scene Layout* |
-| *neu* | **Feinschliff:** Tafel blickdicht und rechts vom Start (verdeckt nicht mehr P01), Patienten-Labels erst ab 4,5 m Nähe |
+| `ee58db2` | **Feinschliff:** Tafel blickdicht und rechts vom Start (verdeckt nicht mehr P01), Patienten-Labels erst ab 4,5 m Nähe |
+| *neu* | **Kopf-Kollision:** auch WASD im Simulator und echtes Laufen im Raum führen nicht mehr durch Bus, PKW und Tunnelwände |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -161,7 +162,8 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 P01 steht rechts neben dem Auto, P05 liegt eingeklemmt unter der linken Front. Drei am Bus – P03 links neben
 dem Bus, P02 rechts daneben (vom Start aus hinter dem Auto verdeckt), P04 hinter dem Heck. Man sieht also nicht
 alle auf einen Blick und muss um die Fahrzeuge herumgehen. Bus und PKW haben Box-Collider, man kann nicht
-mehr durch sie hindurchlaufen. Die Namensschilder („Patient 1 / Examine“) erscheinen erst, wenn man näher als
+mehr durch sie hindurchlaufen – auch nicht mit WASD im Simulator oder beim echten Laufen im Raum: `HeadCollision`
+(hängt sich zur Laufzeit ans XR-Rig) schiebt das Rig zurück, sobald der Körper in einer Box steckt. Die Namensschilder („Patient 1 / Examine“) erscheinen erst, wenn man näher als
 4,5 m herankommt – aus der Ferne muss man die Verletzten selbst entdecken. Die Tafel steht blickdicht rechts vom
 Startpunkt, damit sie nicht die Sicht in den Tunnel verdeckt.
 

@@ -61,6 +61,10 @@ namespace MciTriage.Runtime
         {
             // Sound (SLR-04) without scene changes: ambience, siren and UI tones.
             if (GetComponent<SceneAudio>() == null) gameObject.AddComponent<SceneAudio>();
+
+            // Head collision: walking (or simulator WASD) must not lead through vehicles and walls.
+            var origin = FindFirstObjectByType<Unity.XR.CoreUtils.XROrigin>();
+            if (origin != null && origin.GetComponent<HeadCollision>() == null) origin.gameObject.AddComponent<HeadCollision>();
         }
 
         private void Start()
