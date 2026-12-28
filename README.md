@@ -60,7 +60,7 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 
 ---
 
-## Was ist neu? (Stand: 18.11.2026)
+## Was ist neu? (Stand: 28.12.2026)
 
 | Commit | Inhalt |
 |---|---|
@@ -71,7 +71,10 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `4f66bf6` | **Erstes Charaktermodell (P01)** mit Animationen Aufstehen/Idle/Gehen; „Ask to walk“ lässt die Figur aufstehen und gehen |
 | `58d2a41` / `3457a6a` | **Deform-Package** sowie echte **Modelle für Bus und PKW** |
 | `7374c1a` | **Reparatur der `MainScene`:** versehentlich mitcommittete Merge-Konfliktmarker entfernt |
-| *neu* | **Unfallschaden:** Auto zurückgesetzt (Lücke zum Bus), eingedrückte Fronten an Bus und Auto per Deform, Platzhalter-Quader entfernt |
+| `14090e9` | **Unfallschaden:** Auto zurückgesetzt (Lücke zum Bus), eingedrückte Fronten an Bus und Auto per Deform, Platzhalter-Quader entfernt |
+| `2a36dba` | **Kommunikations-Prototyp** (eigene Testszene, Funkmeldung mit 0–10 Punkten) |
+| `49cd61e` | **Charakter P02** mit offener Unterschenkelfraktur, Blutlache |
+| *neu* | **Sound (SLR-04):** Tunnel-Ambiente, Sirene, zischendes Auto, Atemgeräusche nach Atemfrequenz, Patientenrufe, UI-Töne. **Nutzertest:** Teilnehmer-ID und Übung/Test auf der Tafel, `sessions_summary.csv`, Testprotokoll und Fragebogen in `Docs/UserTest/` |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -168,7 +171,44 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 - **Unnötige Untersuchungen** (z. B. Herzfrequenz, SpO₂ – nicht Teil von START)
 - **Reihenfolge** der Triage und **versäumte Re-Triage** (Patient hat sich nach dem Taggen verschlechtert)
 
-NASA-TLX und Usability-Fragebögen sind noch nicht integriert.
+---
+
+## Sound
+
+Erfüllt Requirement **SLR-04**. Alles außer den Stimmen wird per Code erzeugt (`ProceduralAudio`), es gibt also
+keine Audiodateien mit Lizenzfragen. Die Szene muss dafür nicht geändert werden: `ScenarioController` hängt
+`SceneAudio` an, jeder `PatientAvatar` hängt sich ein `PatientAudio` an.
+
+| Geräusch | Wo | Verhalten |
+|---|---|---|
+| Tunnel-Ambiente | überall (2D) | tiefes Rauschen + Lüftungsbrummen, Dauerschleife |
+| Sirene (Martinshorn) | überall (2D), gedämpft | ab 20 s nach START: kommt näher, bleibt, fährt weg; alle 150 s |
+| Zischen | am PKW (3D) | Kühler/Kühlwasser, hörbar bis ca. 12 m |
+| Atmung | am Patienten (3D) | Schleife mit der **aktuellen Atemfrequenz** (P03: 36/min), nur aus der Nähe hörbar (≤ 2,5 m). Keine Atmung = still; nach *Open airway* bei P04 schnarchende Atmung |
+| Rufe | am Patienten (3D) | nur ansprechbare Patienten (P01–P03), zufällig alle 7–14 s; nach dem Taggen seltener |
+| UI | 2D | Klick bei jedem Button, Bestätigung beim Taggen, Piepton bei START, fallender Ton bei Ende |
+
+**Stimmen austauschen:** Die Rufe liegen unter `Assets/MciTriage/Audio/Resources/MciTriageVoices/<PatientId>/`.
+Es sind Platzhalter aus der Windows-Sprachausgabe (Skript: `Tools/generate_voice_placeholders.ps1`). Besser:
+selbst einsprechen (Handy reicht, WAV mono), gleich benennen und die Dateien ersetzen. Es wird automatisch alles
+geladen, was im Ordner liegt. Lautstärken sind am `SceneAudio`-Component einstellbar (im Play-Mode am
+`ScenarioController`-Objekt).
+
+---
+
+## Nutzertest
+
+Unterlagen: [`Docs/UserTest/TestProtocol.md`](Docs/UserTest/TestProtocol.md) (Annahme, Hypothesen, Ablauf,
+Beobachtungsbogen) und [`Docs/UserTest/Questionnaire.md`](Docs/UserTest/Questionnaire.md) (SUS, NASA-TLX raw,
+eigene Fragen).
+
+- **Tafel vor START:** *Participant* mit `−`/`+` setzen (T01, T02 …) und zwischen `TEST run` und
+  `PRACTICE run` umschalten. Nach einem Testdurchlauf schlägt die Tafel automatisch die nächste ID vor.
+- **Logs:** `%USERPROFILE%\AppData\LocalLow\DefaultCompany\MCITriage_Group3\MciTriageLogs\`
+  (der Pfad steht nach dem Durchlauf auch auf der Tafel).
+  - `sessions_summary.csv`: eine Zeile pro Durchlauf mit allen Messgrößen → direkt in Excel/R/Python
+  - `<Zeit>_<Szenario>_<ID>_<test|practice>_events.csv` und `…_report.txt` wie bisher
+- **Vor dem Testtag** den Log-Ordner leeren oder umbenennen: Die automatischen Tests schreiben ebenfalls dorthin.
 
 ---
 
@@ -176,9 +216,13 @@ NASA-TLX und Usability-Fragebögen sind noch nicht integriert.
 
 Unity → *Window → General → Test Runner*
 
-- **EditMode (30 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage, Protokolltreue
-- **PlayMode (2 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
-  FINISH, prüft den Report; `PatientWalkTests` prüft die Geh-Animation des P01-Charakters
+- **EditMode (57 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
+  Protokolltreue; Communication-Scorer; Sound-Generator (Länge, Schleifen ohne Knacken, Sirenen-Verlauf);
+  Zusammenfassungs-CSV
+- **PlayMode (4 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
+  FINISH, prüft den Report; `PatientWalkTests` prüft die Geh-Animation des P01-Charakters;
+  `SoundAndUserTestTests` prüft Sound in der Szene (Atmung folgt den Befunden, Rufe nur bei ansprechbaren Patienten)
+  sowie Teilnehmer-ID, Übungsdurchlauf und `sessions_summary.csv`
 
 ---
 
@@ -228,8 +272,11 @@ Unity → *Window → General → Test Runner*
       Fahrzeugmodelle nach `Assets/MciTriage/Art/` verschieben (in Unity!)
 - [ ] Grafisches Ergebnis-Dashboard (Debriefing)
 - [ ] Patientenwerte fachlich prüfen / mit Quelle belegen
-- [ ] Teilnehmer-ID vor Start eingeben (für die Evaluation)
-- [ ] NASA-TLX- und Usability-Fragebogen
+- [x] Teilnehmer-ID vor Start eingeben (für die Evaluation)
+- [x] NASA-TLX- und Usability-Fragebogen (`Docs/UserTest/`, auf Papier oder als Online-Formular)
+- [x] Sound (SLR-04)
+- [ ] Patientenstimmen selbst einsprechen (aktuell Platzhalter aus der Sprachausgabe)
+- [ ] Nutzertest durchführen und im Report auswerten
 - [x] XR Interaction Simulator zum Testen ohne Brille
 - [ ] `.gitattributes` für Unity (verhindert Phantom-Änderungen durch Zeilenenden LF/CRLF)
 - [ ] Aufräumen: `quick-tunnel.zip` und `quick-tunnel/` im Root sind Duplikate von `Assets/Tunnel/`

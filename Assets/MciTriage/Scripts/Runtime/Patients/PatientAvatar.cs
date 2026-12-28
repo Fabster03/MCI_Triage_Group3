@@ -102,6 +102,7 @@ namespace MciTriage.Runtime
             BuildLabel();
             _panel = gameObject.AddComponent<PatientPanel>();
             _panel.Init(this);
+            gameObject.AddComponent<PatientAudio>().Init(this);
 
             // Grip / select on the body opens the examination menu as well.
             var interactable = body.GetComponent<XRSimpleInteractable>();

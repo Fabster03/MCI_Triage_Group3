@@ -41,6 +41,26 @@ namespace MciTriage.Runtime
 
         public ScenarioData ScenarioAsset => scenario;
 
+        /// <summary>Written into every log; set on the board before START. Only letters, digits, '-' and '_'.</summary>
+        public string ParticipantId
+        {
+            get => participantId;
+            set => participantId = SessionSummaryCsv.SanitizeId(value);
+        }
+
+        /// <summary>Practice runs are logged as well but marked, so they can be excluded from the analysis.</summary>
+        public bool IsPracticeRun { get; set; }
+
+        public string RunType => IsPracticeRun ? "practice" : "test";
+
+        public const string SummaryFileName = "sessions_summary.csv";
+
+        private void Awake()
+        {
+            // Sound (SLR-04) without scene changes: ambience, siren and UI tones.
+            if (GetComponent<SceneAudio>() == null) gameObject.AddComponent<SceneAudio>();
+        }
+
         private void Start()
         {
             if (startOnPlay) StartScenario();
@@ -116,9 +136,15 @@ namespace MciTriage.Runtime
                 var dir = Path.Combine(Application.persistentDataPath, "MciTriageLogs");
                 Directory.CreateDirectory(dir);
                 var participant = string.IsNullOrWhiteSpace(session.ParticipantId) ? "anon" : session.ParticipantId;
-                var stem = $"{DateTime.Now:yyyyMMdd_HHmmss}_{session.Scenario.Id}_{participant}";
+                var now = DateTime.Now;
+                var stem = $"{now:yyyyMMdd_HHmmss}_{session.Scenario.Id}_{participant}_{RunType}";
                 File.WriteAllText(Path.Combine(dir, stem + "_events.csv"), session.Log.ToCsv());
                 File.WriteAllText(Path.Combine(dir, stem + "_report.txt"), report.ToSummaryText());
+
+                // One row per run in a shared table for the user study.
+                var summary = Path.Combine(dir, SummaryFileName);
+                if (!File.Exists(summary)) File.WriteAllText(summary, SessionSummaryCsv.Header + Environment.NewLine);
+                File.AppendAllText(summary, SessionSummaryCsv.Row(report, RunType, now) + Environment.NewLine);
                 LastLogDirectory = dir;
                 Debug.Log($"[MCI] Log written to {dir}");
             }

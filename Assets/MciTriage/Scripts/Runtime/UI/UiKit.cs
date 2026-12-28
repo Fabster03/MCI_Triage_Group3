@@ -89,6 +89,7 @@ namespace MciTriage.Runtime
             colors.highlightedColor = new Color(1.15f, 1.15f, 1.15f, 1f);
             colors.pressedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
             button.colors = colors;
+            button.onClick.AddListener(() => SceneAudio.PlayUi(UiSound.Click));
             if (onClick != null) button.onClick.AddListener(onClick);
 
             var text = Label(image.transform, 0, 0, w, h, label, size, TextAnchor.MiddleCenter, FontStyle.Bold, textColor);
