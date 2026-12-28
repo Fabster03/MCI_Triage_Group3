@@ -33,16 +33,24 @@ namespace MciTriage.EditorTools
             { "P04", (new Vector3(1.0f, 0f, -25.6f), 75f) },   // thrown out at the back of the bus, hidden behind it
         };
 
+        /// <summary>
+        /// Board to the right of the start, turned towards the trainee, so it does not block the view
+        /// down the tunnel (it used to hide P01 standing next to the car).
+        /// </summary>
+        public static readonly Vector3 BoardPosition = new Vector3(-1.4f, 1.55f, -1.5f);
+        public static readonly Vector3 StartPosition = new Vector3(0f, 0f, 1f);
+
         [MenuItem("MCI Triage/Apply Scene Layout")]
         public static void Apply()
         {
             int patients = PlacePatients();
             int colliders = AddVehicleColliders();
             bool camera = SetCameraHeight();
+            bool board = PlaceBoard();
 
             EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
             Debug.Log($"[MCI] Scene layout applied: {patients} patients placed, {colliders} vehicle colliders, " +
-                      $"camera height {(camera ? "set" : "not found")}. Save the scene to keep it.");
+                      $"camera height {(camera ? "set" : "not found")}, board {(board ? "placed" : "not found")}. Save the scene to keep it.");
         }
 
         /// <summary>Batch mode: opens MainScene, applies the layout and saves.</summary>
@@ -65,6 +73,19 @@ namespace MciTriage.EditorTools
                 count++;
             }
             return count;
+        }
+
+        private static bool PlaceBoard()
+        {
+            var board = Object.FindFirstObjectByType<ScenarioBoard>(FindObjectsInactive.Include);
+            if (board == null) return false;
+            var t = board.transform;
+            Undo.RecordObject(t, "Apply Scene Layout");
+            // World-space canvases face away from the viewer along +forward.
+            var away = BoardPosition - StartPosition;
+            away.y = 0;
+            t.SetPositionAndRotation(BoardPosition, Quaternion.LookRotation(away.normalized, Vector3.up));
+            return true;
         }
 
         private static int AddVehicleColliders()

@@ -240,10 +240,27 @@ namespace MciTriage.Runtime
             UiKit.Button(_label, 60, 72, 300, 64, "Examine", 32, OpenPanel);
         }
 
+        // The name label only appears up close, so the trainee has to look for the casualties.
+        public const float LabelShowDistance = 4.5f;
+        public const float LabelHideDistance = 5.5f; // a bit further, so it does not flicker at the edge
+        private bool _labelInRange;
+
+        public bool IsLabelVisible => _label != null && _label.gameObject.activeSelf;
+
         private void UpdateLabel()
         {
+            var cam = SceneCamera.Get();
+            if (cam != null)
+            {
+                var d = cam.transform.position - transform.position;
+                d.y = 0;
+                float range = _labelInRange ? LabelHideDistance : LabelShowDistance;
+                _labelInRange = d.sqrMagnitude < range * range;
+            }
+            else _labelInRange = true;
+
             // Hide the name label while this patient's examination panel is open.
-            _label.gameObject.SetActive(!_panel.IsOpen && !IsWalking);
+            _label.gameObject.SetActive(_labelInRange && !_panel.IsOpen && !IsWalking);
             float height = Mathf.Lerp(1.1f, 2.3f, _standing);
             _label.position = transform.position + Vector3.up * height;
             UiKit.FaceCamera(_label);

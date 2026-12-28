@@ -48,7 +48,7 @@ namespace MciTriage.Runtime
             var t = canvas.transform;
             var data = controller.ScenarioAsset;
 
-            UiKit.Panel(t, 0, 0, Width, Height, UiKit.PanelColor);
+            UiKit.Panel(t, 0, 0, Width, Height, UiKit.OpaquePanelColor);
             UiKit.Label(t, 40, 25, Width - 80, 70, data != null ? data.displayName : "Scenario", 52, TextAnchor.MiddleLeft, FontStyle.Bold);
 
             // Control row (always visible).

@@ -18,6 +18,7 @@ namespace MciTriage.Runtime
         public static Font Font => _font != null ? _font : (_font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
 
         public static readonly Color PanelColor = new Color(0.08f, 0.09f, 0.11f, 0.94f);
+        public static readonly Color OpaquePanelColor = new Color(0.08f, 0.09f, 0.11f, 1f);
         public static readonly Color ButtonColor = new Color(0.24f, 0.27f, 0.32f, 1f);
         public static readonly Color TextColor = new Color(0.95f, 0.95f, 0.95f, 1f);
         public static readonly Color MutedText = new Color(0.7f, 0.72f, 0.76f, 1f);

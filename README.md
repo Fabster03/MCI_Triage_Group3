@@ -76,7 +76,8 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `49cd61e` | **Charakter P02** mit offener Unterschenkelfraktur, Blutlache |
 | `fc3fc89` | **Sound (SLR-04):** Tunnel-Ambiente, Sirene, zischendes Auto, Atemgeräusche nach Atemfrequenz, Patientenrufe, UI-Töne. **Nutzertest:** Teilnehmer-ID und Übung/Test auf der Tafel, `sessions_summary.csv`, Testprotokoll und Fragebogen in `Docs/UserTest/` |
 | `029c50c` | **Debriefing-Dashboard:** Tafel mit zwei Seiten (Setup / Debriefing); nach FINISH Kennzahlen, Tabelle pro Patient (eigene vs. richtige Farbe, Ergebnis, Entscheidungszeit, übersprungene START-Schritte), Reihenfolge und Lernhinweise |
-| *neu* | **Szenen-Layout:** Patienten um PKW und Bus verteilt (Suchen nötig), Collider an Bus und PKW, Augenhöhe im Simulator 1,67 m statt 1,48 m; Menü *MCI Triage → Apply Scene Layout* |
+| `1d5e2b2` | **Szenen-Layout:** Patienten um PKW und Bus verteilt (Suchen nötig), Collider an Bus und PKW, Augenhöhe im Simulator 1,67 m statt 1,48 m; Menü *MCI Triage → Apply Scene Layout* |
+| *neu* | **Feinschliff:** Tafel blickdicht und rechts vom Start (verdeckt nicht mehr P01), Patienten-Labels erst ab 4,5 m Nähe |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -160,7 +161,9 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 P01 steht rechts neben dem Auto, P05 liegt eingeklemmt unter der linken Front. Drei am Bus – P03 links neben
 dem Bus, P02 rechts daneben (vom Start aus hinter dem Auto verdeckt), P04 hinter dem Heck. Man sieht also nicht
 alle auf einen Blick und muss um die Fahrzeuge herumgehen. Bus und PKW haben Box-Collider, man kann nicht
-mehr durch sie hindurchlaufen.
+mehr durch sie hindurchlaufen. Die Namensschilder („Patient 1 / Examine“) erscheinen erst, wenn man näher als
+4,5 m herankommt – aus der Ferne muss man die Verletzten selbst entdecken. Die Tafel steht blickdicht rechts vom
+Startpunkt, damit sie nicht die Sicht in den Tunnel verdeckt.
 
 **Werte ändern:** In Unity eine Datei in `Assets/MciTriage/Data/Patients/` anklicken → Inspector.
 **Neuer Patient:** Rechtsklick → *Create → MCI Triage → Patient*, dann im Szenario `TunnelBusCrash` eintragen.
@@ -282,7 +285,7 @@ Unity → *Window → General → Test Runner*
 - [ ] Charaktermodelle für P02–P05 (P01 ist fertig)
 - [x] Patienten um PKW und Bus verteilt (P05 liegt jetzt unter dem Auto), Fahrzeug-Collider, Augenhöhe 1,67 m
 - [ ] P01 ist mit Skalierung 1,19 ca. 1,94 m groß – ggf. auf ~1,10 (≈ 1,80 m) reduzieren
-- [ ] Felgen am PKW-Modell sitzen ca. 30 cm neben den Reifen (im Original-Import) – prüfen
+- [x] Felgen am PKW geprüft: in der Szene sitzen alle vier Räder korrekt (nur der Original-Import war versetzt)
 - [ ] Repo-Hygiene: `patients/` im Root (ZIP + FBX-Duplikate, 19 MB), `.DS_Store`-Dateien, `.vscode/`;
       Fahrzeugmodelle nach `Assets/MciTriage/Art/` verschieben (in Unity!)
 - [x] Grafisches Ergebnis-Dashboard (Debriefing)
