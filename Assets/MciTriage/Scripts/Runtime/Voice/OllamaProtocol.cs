@@ -23,10 +23,6 @@ namespace MciTriage.Runtime
             ",\"messages\":[{\"role\":\"system\",\"content\":" + Quote(SystemPrompt) +
             "},{\"role\":\"user\",\"content\":" + Quote(transcript) + "}]}";
 
-        /// <summary>Request without a prompt: the server only loads the model.</summary>
-        public static string BuildWarmup(string model = DefaultModel) =>
-            "{\"model\":" + Quote(model) + ",\"keep_alive\":\"10m\",\"options\":{\"num_ctx\":2560}}";
-
         /// <summary>Turns the server response into checked facts. Throws <see cref="FormatException"/> if it is unusable.</summary>
         public static VoiceExtraction ParseResponse(string responseJson, string transcript)
         {

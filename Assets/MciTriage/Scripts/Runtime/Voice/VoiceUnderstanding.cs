@@ -22,10 +22,13 @@ namespace MciTriage.Runtime
         /// <summary>Why the rules answered the last request; empty if the language model did.</summary>
         public string LastFallbackReason { get; private set; } = string.Empty;
 
-        /// <summary>Loads the language model in advance, so that the first sentence does not run into the timeout.</summary>
+        /// <summary>
+        /// Loads the language model and lets it read the long instructions once (the server caches them),
+        /// so that the first sentence does not run into the timeout.
+        /// </summary>
         public IEnumerator Warmup(Action<bool> done)
         {
-            using (var request = Post("/api/generate", OllamaProtocol.BuildWarmup(model), 60))
+            using (var request = Post("/api/chat", OllamaProtocol.BuildRequest("Hello.", model), 60))
             {
                 yield return request.SendWebRequest();
                 done(request.result == UnityWebRequest.Result.Success);

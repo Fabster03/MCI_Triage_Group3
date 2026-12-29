@@ -60,7 +60,7 @@ namespace MciTriage.Runtime
             GUILayout.Space(8);
             GUILayout.Label($"<b><size=22>{Status()}</size></b>", Rich());
             if (_voice.Error.Length > 0) GUILayout.Label($"<color=orange>{_voice.Error}</color>", Rich());
-            GUILayout.Label(_voice.LanguageModelReady ? "Understanding: language model" : "Understanding: offline rules (Ollama not reachable)");
+            GUILayout.Label(_voice.LanguageModelReady ? "Understanding: language model" : "Understanding: offline rules (language model too slow or not reachable)");
             if (_last != null) ShowTurn(_last);
 
             GUILayout.EndScrollView();
