@@ -57,17 +57,18 @@ namespace MciTriage.Tests
 
             var cam = SceneCamera.Get().transform;
             var origin = cam.GetComponentInParent<HeadCollision>().transform;
-            float front = GameObject.Find("Barrier_Front").transform.position.z;
+            float policeCar = GameObject.Find("PoliceCar").transform.position.z;
             float lastCars = GameObject.Find("Car_12_Pickup").transform.position.z;
 
-            // Walk 5 cm per frame against the front barrier, next to the vehicles (x = -6).
-            origin.position += new Vector3(-6f - cam.position.x, 0f, front - 2f - cam.position.z);
-            for (int i = 0; i < 100; i++) { origin.position += Vector3.forward * 0.05f; yield return null; }
-            Assert.Less(cam.position.z, front, "front barrier");
-
-            // Walk against the traffic jam at the back, every 50 cm across the tunnel: no gap is wide enough.
+            // Walk 5 cm per frame, every 50 cm across the tunnel: no gap is wide enough to get out.
             for (float x = -8f; x <= 8f; x += 0.5f)
             {
+                // Front: against ambulance, fire truck and police car.
+                origin.position += new Vector3(x - cam.position.x, 0f, 4f - cam.position.z);
+                for (int i = 0; i < 170; i++) { origin.position += Vector3.forward * 0.05f; yield return null; }
+                Assert.Less(cam.position.z, policeCar, "emergency vehicles at x = " + x);
+
+                // Back: against the traffic jam.
                 origin.position += new Vector3(x - cam.position.x, 0f, -25.7f - cam.position.z);
                 for (int i = 0; i < 200; i++) { origin.position += Vector3.back * 0.05f; yield return null; }
                 Assert.Greater(cam.position.z, lastCars, "traffic jam at x = " + x);

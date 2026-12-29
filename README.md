@@ -265,13 +265,17 @@ Unity → *Window → General → Test Runner*
 - **Assets** (Mixamo-Modelle, Animationen) unter `Assets/MciTriage/Art/` ablegen; keine ZIPs committen.
 - **Tunnel-Collider nicht deaktivieren:** Die drei Box Collider an `DasTunnelAsset` sind Boden und Wände – ohne sie
   fällt das XR-Rig durch den Boden. Der Mesh Collider bleibt aus (*Convex* würde den Tunnel als Block füllen).
-- **Tunnelenden:** `Barrier_Front` ist ein unsichtbarer Box Collider quer durch den Tunnel, damit man nicht hinauslaufen
-  kann. Hinten sperrt der Stau: Die Autos 08–14 unter `Traffic` stehen versetzt mit nur etwa 20 cm Abstand.
-  `Barrier_Back` dahinter ist nur die Absicherung. Wer diese Autos verschiebt, sollte danach die PlayMode-Tests laufen lassen.
+- **Tunnelenden:** Vorne sperren Feuerwehr, Krankenwagen und Polizeiauto (`EmergencyVehicles`) den Tunnel, hinten der Stau:
+  Die Autos 08–14 unter `Traffic` stehen versetzt mit nur etwa 20 cm Abstand. `Barrier_Front` und `Barrier_Back` sind
+  unsichtbare Box Collider dahinter und nur die Absicherung. Wer diese Fahrzeuge verschiebt, sollte danach die
+  PlayMode-Tests laufen lassen.
 - **Fahrtrichtung:** Rechtsverkehr. Autos mit negativem x fahren vom Start weg, Autos mit positivem x kommen entgegen (wie der Bus).
 - **Autos:** 14 Stück, Prefabs aus `Assets/MciTriage/Art/Vehicles/CarPack/Prefabs`, jedes mit einem Box Collider. Quelle:
   „Generic passenger car pack“ von Comrade1280, Sketchfab, CC BY 4.0,
   https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
+- **Einsatzfahrzeuge:** 3 Prefabs aus `Assets/MciTriage/Art/Vehicles/EmergencyPack/Prefabs`, ebenfalls mit Box Collider. Quelle:
+  „Generic civil service vehicles pack“ von Comrade1280, Sketchfab, CC BY 4.0,
+  https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465
 - **„Modified“-Dateien ohne Inhalt:** Unity speichert Dateien mit anderen Zeilenenden (LF statt CRLF). Zeigt
   `git diff` für eine Datei nichts an, ist es nur das – mit `git restore <datei>` zurücksetzen oder ignorieren.
 
