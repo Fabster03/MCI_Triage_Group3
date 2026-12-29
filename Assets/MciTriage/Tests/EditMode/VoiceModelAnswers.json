@@ -1,0 +1,1392 @@
+{
+ "model": "llama3.2:3b",
+ "cases": [
+  {
+   "split": "dev",
+   "sentence": "The patient is awake, responds to my voice and is breathing.",
+   "expected": [
+    "consciousness=yes",
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"responds to my voice\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"breathing\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 3.4
+  },
+  {
+   "split": "dev",
+   "sentence": "The patient is responsive.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"responsive\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.63
+  },
+  {
+   "split": "dev",
+   "sentence": "The patient can answer my questions.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"can answer my questions\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.71
+  },
+  {
+   "split": "dev",
+   "sentence": "The patient is conscious.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"is conscious\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.61
+  },
+  {
+   "split": "dev",
+   "sentence": "He is not breathing.",
+   "expected": [
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He is not breathing\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.68
+  },
+  {
+   "split": "dev",
+   "sentence": "She is unconscious but breathing.",
+   "expected": [
+    "consciousness=no",
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She is unconscious\",\"field\":\"consciousness\",\"value\":\"no\"},{\"evidence\":\"but breathing\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.08
+  },
+  {
+   "split": "dev",
+   "sentence": "I can't feel a radial pulse.",
+   "expected": [
+    "radial_pulse=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I can't feel a radial pulse\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "dev",
+   "sentence": "Radial pulse is present and strong.",
+   "expected": [
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Radial pulse is present and strong\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "dev",
+   "sentence": "He cannot walk but he answers my questions.",
+   "expected": [
+    "walking=no",
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"he cannot walk\",\"field\":\"walking\",\"value\":\"no\"},{\"evidence\":\"answers your questions\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.1
+  },
+  {
+   "split": "dev",
+   "sentence": "Patient 3 is breathing at 36 per minute.",
+   "expected": [
+    "patient=3",
+    "breathing=yes",
+    "respiratory_rate=36"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"36 per minute\",\"field\":\"respiratory_rate\",\"value\":\"36\"},{\"evidence\":\"Patient 3\",\"field\":\"patient\",\"value\":\"3\"}],\"ambiguous\":[]}",
+   "seconds": 1.17
+  },
+  {
+   "split": "dev",
+   "sentence": "Respiratory rate is over 30 and the radial pulse is present.",
+   "expected": [
+    "respiratory_rate=over_30",
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Respiratory rate is over 30\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"},{\"evidence\":\"Radial pulse is present\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.5
+  },
+  {
+   "split": "dev",
+   "sentence": "Capillary refill is about 3 and a half seconds.",
+   "expected": [
+    "capillary_refill=3.5"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"3.5 seconds\",\"field\":\"capillary_refill\",\"value\":\"3.5\"}],\"ambiguous\":[]}",
+   "seconds": 0.87
+  },
+  {
+   "split": "dev",
+   "sentence": "She is not breathing, even after I opened the airway.",
+   "expected": [
+    "breathing=no",
+    "breathing_after_airway=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She is not breathing\",\"field\":\"breathing\",\"value\":\"no\"},{\"evidence\":\"even after I opened the airway\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.42
+  },
+  {
+   "split": "dev",
+   "sentence": "After opening the airway she started breathing again.",
+   "expected": [
+    "breathing_after_airway=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"she started breathing again\",\"field\":\"breathing_after_airway\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.85
+  },
+  {
+   "split": "dev",
+   "sentence": "Patient 1 is walking around, tag him green.",
+   "expected": [
+    "patient=1",
+    "walking=yes",
+    "triage=green"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"walking around\",\"field\":\"walking\",\"value\":\"yes\"},{\"evidence\":\"tag him green\",\"field\":\"triage\",\"value\":\"green\"}],\"ambiguous\":[]}",
+   "seconds": 1.13
+  },
+  {
+   "split": "dev",
+   "sentence": "This one is red, I need a stretcher.",
+   "expected": [
+    "triage=red",
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"This one is red\",\"field\":\"triage\",\"value\":\"red\"},{\"evidence\":\"I need a stretcher\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.23
+  },
+  {
+   "split": "dev",
+   "sentence": "No response to simple commands, and I don't see the chest rising.",
+   "expected": [
+    "consciousness=no",
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"No response to simple commands\",\"field\":\"consciousness\",\"value\":\"no\"},{\"evidence\":\"chest does not rise\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.26
+  },
+  {
+   "split": "dev",
+   "sentence": "The weather is terrible in this tunnel.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.28
+  },
+  {
+   "split": "dev",
+   "sentence": "Hello, can you hear me?",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.31
+  },
+  {
+   "split": "dev",
+   "sentence": "I think he might be breathing, I'm not sure.",
+   "expected": [],
+   "unclear": [
+    "breathing"
+   ],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"breathing\"]}",
+   "seconds": 0.37
+  },
+  {
+   "split": "dev",
+   "sentence": "He is breathing. No wait, he is not breathing.",
+   "expected": [],
+   "unclear": [
+    "breathing"
+   ],
+   "answer": "{\"facts\":[{\"evidence\":\"He is breathing\",\"field\":\"breathing\",\"value\":\"yes\"},{\"evidence\":\"No wait, he is not breathing\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.34
+  },
+  {
+   "split": "dev",
+   "sentence": "Breathing is under 30 per minute.",
+   "expected": [
+    "breathing=yes",
+    "respiratory_rate=under_30"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"breathes 20 times per minute\",\"field\":\"respiratory_rate\",\"value\":\"under_30\"}],\"ambiguous\":[]}",
+   "seconds": 1.0
+  },
+  {
+   "split": "dev",
+   "sentence": "Capillary refill is longer than two seconds.",
+   "expected": [
+    "capillary_refill=over_2"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"longer than two seconds\",\"field\":\"capillary_refill\",\"value\":\"over_2\"}],\"ambiguous\":[]}",
+   "seconds": 0.88
+  },
+  {
+   "split": "dev",
+   "sentence": "Patient 5 is black, no breathing after airway maneuver.",
+   "expected": [
+    "patient=5",
+    "triage=black",
+    "breathing_after_airway=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Patient 5\",\"field\":\"patient\",\"value\":\"5\"},{\"evidence\":\"is black\",\"field\":\"patient\",\"value\":\"5\"},{\"evidence\":\"no breathing after airway maneuver\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.73
+  },
+  {
+   "split": "test",
+   "sentence": "He's alert and talking to me.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He's alert and talking to me\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.83
+  },
+  {
+   "split": "test",
+   "sentence": "She does not react when I speak to her.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"does not react when I speak to her\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.85
+  },
+  {
+   "split": "test",
+   "sentence": "The man follows my commands.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"follows my commands\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "test",
+   "sentence": "He won't squeeze my hand when I ask him to.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He won't squeeze my hand when I ask him to\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.96
+  },
+  {
+   "split": "test",
+   "sentence": "Chest is rising and falling normally.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Chest is rising and falling normally\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "test",
+   "sentence": "There are no signs of breathing.",
+   "expected": [
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"no signs of breathing\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.78
+  },
+  {
+   "split": "test",
+   "sentence": "She has stopped breathing.",
+   "expected": [
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"has stopped breathing\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "test",
+   "sentence": "The wrist pulse is missing.",
+   "expected": [
+    "radial_pulse=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"wrist pulse\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.74
+  },
+  {
+   "split": "test",
+   "sentence": "I can feel his pulse at the wrist.",
+   "expected": [
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I can feel his pulse at the wrist\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.87
+  },
+  {
+   "split": "test",
+   "sentence": "She can't stand up or walk.",
+   "expected": [
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"unable to stand\",\"field\":\"walking\",\"value\":\"no\"},{\"evidence\":\"unable to stand\",\"field\":\"walking\",\"value\":\"no\"},{\"evidence\":\"cannot stand or walk\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.61
+  },
+  {
+   "split": "test",
+   "sentence": "He is able to walk on his own.",
+   "expected": [
+    "walking=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He is able to walk on his own\",\"field\":\"walking\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.86
+  },
+  {
+   "split": "test",
+   "sentence": "I counted 24 breaths per minute.",
+   "expected": [
+    "respiratory_rate=24"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"24 breaths per minute\",\"field\":\"respiratory_rate\",\"value\":\"24\"}],\"ambiguous\":[]}",
+   "seconds": 0.91
+  },
+  {
+   "split": "test",
+   "sentence": "Respirations are 8 a minute.",
+   "expected": [
+    "respiratory_rate=8"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"8 a minute\",\"field\":\"respiratory_rate\",\"value\":\"8\"}],\"ambiguous\":[]}",
+   "seconds": 0.79
+  },
+  {
+   "split": "test",
+   "sentence": "He's breathing faster than 30 times a minute.",
+   "expected": [
+    "breathing=yes",
+    "respiratory_rate=over_30"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"breathing faster than 30 times a minute\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"}],\"ambiguous\":[]}",
+   "seconds": 0.97
+  },
+  {
+   "split": "test",
+   "sentence": "Cap refill is 2 seconds.",
+   "expected": [
+    "capillary_refill=2"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"2 seconds\",\"field\":\"capillary_refill\",\"value\":\"2\"}],\"ambiguous\":[]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "test",
+   "sentence": "Capillary refill is below two seconds.",
+   "expected": [
+    "capillary_refill=under_2"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"below two seconds\",\"field\":\"capillary_refill\",\"value\":\"under_2\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "test",
+   "sentence": "Patient 2 is not walking, breathing 24 times per minute, pulse is there and she follows commands.",
+   "expected": [
+    "patient=2",
+    "walking=no",
+    "breathing=yes",
+    "respiratory_rate=24",
+    "radial_pulse=yes",
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Patient 2\",\"field\":\"patient\",\"value\":\"2\"},{\"evidence\":\"cannot walk or cannot stand up\",\"field\":\"walking\",\"value\":\"no\"},{\"evidence\":\"breathes\",\"field\":\"breathing\",\"value\":\"yes\"},{\"evidence\":\"24 times per minute\",\"field\":\"respiratory_rate\",\"value\":\"24\"},{\"evidence\":\"pulse felt\",\"field\":\"radial_pulse\",\"value\":\"yes\"},{\"evidence\":\"talks to me\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"follows commands\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 3.62
+  },
+  {
+   "split": "test",
+   "sentence": "Patient 4 was not breathing, but now she breathes after I repositioned the airway.",
+   "expected": [
+    "patient=4",
+    "breathing_after_airway=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"not breathing\",\"field\":\"breathing\",\"value\":\"no\"},{\"evidence\":\"breathes after repositioned airway\",\"field\":\"breathing_after_airway\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.44
+  },
+  {
+   "split": "test",
+   "sentence": "Even with the airway open he does not breathe.",
+   "expected": [
+    "breathing_after_airway=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"he does not breathe\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.8
+  },
+  {
+   "split": "test",
+   "sentence": "Patient 4 is unresponsive and has a pulse.",
+   "expected": [
+    "patient=4",
+    "consciousness=no",
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"has a pulse\",\"field\":\"radial_pulse\",\"value\":\"yes\"},{\"evidence\":\"unresponsive\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.88
+  },
+  {
+   "split": "test",
+   "sentence": "Tag patient 2 yellow and send an ambulance.",
+   "expected": [
+    "patient=2",
+    "triage=yellow",
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Patient 2\",\"field\":\"patient\",\"value\":\"2\"},{\"evidence\":\"yellow\",\"field\":\"triage\",\"value\":\"yellow\"},{\"evidence\":\"send an ambulance\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.56
+  },
+  {
+   "split": "test",
+   "sentence": "Patient 5 is dead, black tag.",
+   "expected": [
+    "patient=5",
+    "triage=black"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Patient 5\",\"field\":\"patient\",\"value\":\"5\"},{\"evidence\":\"is dead\",\"field\":\"consciousness\",\"value\":\"no\"},{\"evidence\":\"black tag\",\"field\":\"triage\",\"value\":\"black\"}],\"ambiguous\":[]}",
+   "seconds": 1.53
+  },
+  {
+   "split": "test",
+   "sentence": "He is not unconscious.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He is not unconscious\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "test",
+   "sentence": "It's not that she isn't breathing, she is breathing fine.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"breathing fine\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.76
+  },
+  {
+   "split": "test",
+   "sentence": "Okay, let me go to the next one.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.29
+  },
+  {
+   "split": "test",
+   "sentence": "Where is the fire truck?",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.29
+  },
+  {
+   "split": "test",
+   "sentence": "Maybe there is a pulse, I can't really tell.",
+   "expected": [],
+   "unclear": [
+    "radial_pulse"
+   ],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"radial_pulse\"]}",
+   "seconds": 0.37
+  },
+  {
+   "split": "test",
+   "sentence": "He is responsive. Actually no, he does not respond at all.",
+   "expected": [],
+   "unclear": [
+    "consciousness"
+   ],
+   "answer": "{\"facts\":[{\"evidence\":\"He is responsive\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"Actually no\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.14
+  },
+  {
+   "split": "test",
+   "sentence": "Something is wrong with him.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Something is wrong with him\",\"field\":\"patient\",\"value\":\"1\"}],\"ambiguous\":[]}",
+   "seconds": 0.78
+  },
+  {
+   "split": "test",
+   "sentence": "Patient 3, breathing rate 36, red, request transport.",
+   "expected": [
+    "patient=3",
+    "respiratory_rate=36",
+    "triage=red",
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"36\",\"field\":\"respiratory_rate\",\"value\":\"36\"},{\"evidence\":\"red\",\"field\":\"triage\",\"value\":\"red\"},{\"evidence\":\"request transport\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.62
+  },
+  {
+   "split": "fresh",
+   "sentence": "He opens his eyes and tells me his name.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He opens his eyes\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"tells me his name\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.31
+  },
+  {
+   "split": "fresh",
+   "sentence": "She is totally out of it, nobody home.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She is totally out of it\",\"field\":\"consciousness\",\"value\":\"no\"},{\"evidence\":\"nobody home\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.24
+  },
+  {
+   "split": "fresh",
+   "sentence": "He's chatting with me just fine.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He's chatting with me just fine\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "fresh",
+   "sentence": "I get no reaction whatsoever.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"walking\",\"breathing\",\"radial_pulse\",\"consciousness\",\"request\",\"triage\"]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "fresh",
+   "sentence": "She is lucid and oriented.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She is lucid and oriented\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "fresh",
+   "sentence": "Air is moving in and out.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Air is moving in and out\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "fresh",
+   "sentence": "There's no air movement at all.",
+   "expected": [
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"no air movement\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "fresh",
+   "sentence": "He is gasping for air.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"gasping for air\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.78
+  },
+  {
+   "split": "fresh",
+   "sentence": "She got up and came over to me on foot.",
+   "expected": [
+    "walking=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She got up\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.72
+  },
+  {
+   "split": "fresh",
+   "sentence": "His leg is broken, he has to stay on the ground.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"His leg is broken\",\"field\":\"patient\",\"value\":\"1\"},{\"evidence\":\"he has to stay on the ground\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.37
+  },
+  {
+   "split": "fresh",
+   "sentence": "He is stuck and can't get on his feet.",
+   "expected": [
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"can't get on his feet\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.8
+  },
+  {
+   "split": "fresh",
+   "sentence": "Nothing at the wrist, no beat.",
+   "expected": [
+    "radial_pulse=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"no beat\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.72
+  },
+  {
+   "split": "fresh",
+   "sentence": "I've got a good beat on the wrist.",
+   "expected": [
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I've got a good beat on the wrist\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.93
+  },
+  {
+   "split": "fresh",
+   "sentence": "The nail bed turns pink again after four seconds.",
+   "expected": [
+    "capillary_refill=4"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"the nail bed turns pink again after four seconds\",\"field\":\"capillary_refill\",\"value\":\"4\"}],\"ambiguous\":[]}",
+   "seconds": 0.95
+  },
+  {
+   "split": "fresh",
+   "sentence": "Colour comes back in the finger in under two seconds.",
+   "expected": [
+    "capillary_refill=under_2"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Colour comes back in the finger in under two seconds\",\"field\":\"capillary_refill\",\"value\":\"under_2\"}],\"ambiguous\":[]}",
+   "seconds": 1.06
+  },
+  {
+   "split": "fresh",
+   "sentence": "I count forty breaths in a minute.",
+   "expected": [
+    "respiratory_rate=40"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"40 breaths in a minute\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"}],\"ambiguous\":[]}",
+   "seconds": 0.96
+  },
+  {
+   "split": "fresh",
+   "sentence": "Twenty two breaths a minute.",
+   "expected": [
+    "respiratory_rate=22"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"22 breaths a minute\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"}],\"ambiguous\":[]}",
+   "seconds": 0.92
+  },
+  {
+   "split": "fresh",
+   "sentence": "Her breathing is really quick, well above thirty.",
+   "expected": [
+    "breathing=yes",
+    "respiratory_rate=over_30"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Her breathing is really quick\",\"field\":\"breathing\",\"value\":\"yes\"},{\"evidence\":\"well above thirty\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"}],\"ambiguous\":[]}",
+   "seconds": 1.35
+  },
+  {
+   "split": "fresh",
+   "sentence": "I tilted the head back and he took a breath.",
+   "expected": [
+    "breathing_after_airway=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"he took a breath\",\"field\":\"breathing_after_airway\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.95
+  },
+  {
+   "split": "fresh",
+   "sentence": "I lifted the chin but there is still no air coming.",
+   "expected": [
+    "breathing_after_airway=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I lifted the chin\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.0
+  },
+  {
+   "split": "fresh",
+   "sentence": "Number four gets a red card.",
+   "expected": [
+    "patient=4",
+    "triage=red"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Number four\",\"field\":\"patient\",\"value\":\"4\"},{\"evidence\":\"gets a red card\",\"field\":\"triage\",\"value\":\"red\"}],\"ambiguous\":[]}",
+   "seconds": 1.19
+  },
+  {
+   "split": "fresh",
+   "sentence": "We have to get this person to a hospital right away.",
+   "expected": [
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"right away\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "fresh",
+   "sentence": "Get me some help over here.",
+   "expected": [
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"help\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.67
+  },
+  {
+   "split": "fresh",
+   "sentence": "There is glass everywhere, watch out.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.29
+  },
+  {
+   "split": "fresh",
+   "sentence": "The bus driver looks pale.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.28
+  },
+  {
+   "split": "fresh",
+   "sentence": "It's hard to tell if she's awake.",
+   "expected": [],
+   "unclear": [
+    "consciousness"
+   ],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"consciousness\"]}",
+   "seconds": 0.34
+  },
+  {
+   "split": "fresh",
+   "sentence": "Pulse yes, no, wait, I lost it, I need to check again.",
+   "expected": [],
+   "unclear": [
+    "radial_pulse"
+   ],
+   "answer": "{\"facts\":[{\"evidence\":\"I lost it\",\"field\":\"radial_pulse\",\"value\":\"no\"},{\"evidence\":\"I need to check again\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.39
+  },
+  {
+   "split": "fresh",
+   "sentence": "He is not able to walk, but he is awake and his pulse is fine.",
+   "expected": [
+    "walking=no",
+    "consciousness=yes",
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He is not able to walk\",\"field\":\"walking\",\"value\":\"no\"},{\"evidence\":\"but he is awake\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"and his pulse is fine\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.73
+  },
+  {
+   "split": "final",
+   "sentence": "He's fully with it and joking around.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"joking around\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.78
+  },
+  {
+   "split": "final",
+   "sentence": "I shake her shoulder and shout, but she stays limp.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"she stays limp\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.8
+  },
+  {
+   "split": "final",
+   "sentence": "She tells me where it hurts.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"where it hurts\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.74
+  },
+  {
+   "split": "final",
+   "sentence": "He is snoring loudly but does not wake up.",
+   "expected": [
+    "breathing=yes",
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"snoring loudly\",\"field\":\"breathing\",\"value\":\"yes\"},{\"evidence\":\"does not wake up\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.25
+  },
+  {
+   "split": "final",
+   "sentence": "Her chest stays completely still.",
+   "expected": [
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Her chest stays completely still\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.8
+  },
+  {
+   "split": "final",
+   "sentence": "I feel air on my cheek.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.28
+  },
+  {
+   "split": "final",
+   "sentence": "He is wheezing.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"wheezing\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.81
+  },
+  {
+   "split": "final",
+   "sentence": "She strolls around the car.",
+   "expected": [
+    "walking=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"walking\"]}",
+   "seconds": 0.32
+  },
+  {
+   "split": "final",
+   "sentence": "He tried to get up but his legs won't carry him.",
+   "expected": [
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"his legs won't carry him\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.83
+  },
+  {
+   "split": "final",
+   "sentence": "There is a steady beat at the radial artery.",
+   "expected": [
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"steady beat at the radial artery\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "final",
+   "sentence": "I can't find anything at the wrist, no radial.",
+   "expected": [
+    "radial_pulse=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I can't find anything at the wrist\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.92
+  },
+  {
+   "split": "final",
+   "sentence": "I press the fingernail and it needs 4 seconds to turn pink.",
+   "expected": [
+    "capillary_refill=4"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"it needs 4 seconds to turn pink\",\"field\":\"capillary_refill\",\"value\":\"4\"}],\"ambiguous\":[]}",
+   "seconds": 0.93
+  },
+  {
+   "split": "final",
+   "sentence": "The rate is 18.",
+   "expected": [
+    "respiratory_rate=18"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"18\",\"field\":\"respiratory_rate\",\"value\":\"18\"}],\"ambiguous\":[]}",
+   "seconds": 0.7
+  },
+  {
+   "split": "final",
+   "sentence": "He takes more than 30 breaths each minute.",
+   "expected": [
+    "respiratory_rate=over_30"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He takes more than 30 breaths each minute\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"}],\"ambiguous\":[]}",
+   "seconds": 1.01
+  },
+  {
+   "split": "final",
+   "sentence": "After the jaw thrust she is breathing again.",
+   "expected": [
+    "breathing_after_airway=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"she is breathing again\",\"field\":\"breathing_after_airway\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.82
+  },
+  {
+   "split": "final",
+   "sentence": "I repositioned the head, but still no breath.",
+   "expected": [
+    "breathing_after_airway=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"still no breath\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.82
+  },
+  {
+   "split": "final",
+   "sentence": "Patient number 2 gets a yellow tag.",
+   "expected": [
+    "patient=2",
+    "triage=yellow"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Patient 2\",\"field\":\"patient\",\"value\":\"2\"},{\"evidence\":\"gets a yellow tag\",\"field\":\"triage\",\"value\":\"yellow\"}],\"ambiguous\":[]}",
+   "seconds": 1.14
+  },
+  {
+   "split": "final",
+   "sentence": "We need a crew to carry him out.",
+   "expected": [
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"We need a crew to carry him out\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.78
+  },
+  {
+   "split": "final",
+   "sentence": "There is blood on his face.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"blood on his face\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.69
+  },
+  {
+   "split": "final",
+   "sentence": "The tunnel is full of smoke.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.26
+  },
+  {
+   "split": "final",
+   "sentence": "She has an open fracture of the lower leg.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"open fracture of the lower leg\",\"field\":\"patient\",\"value\":\"1\"}],\"ambiguous\":[]}",
+   "seconds": 0.76
+  },
+  {
+   "split": "final",
+   "sentence": "He is holding his chest.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"holding his chest\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.69
+  },
+  {
+   "split": "final",
+   "sentence": "She is about twenty years old.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.27
+  },
+  {
+   "split": "final",
+   "sentence": "I am walking to the next patient.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"walking\"]}",
+   "seconds": 0.29
+  },
+  {
+   "split": "final",
+   "sentence": "He is lying under the car.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.26
+  },
+  {
+   "split": "final",
+   "sentence": "I can't tell whether there is a pulse.",
+   "expected": [],
+   "unclear": [
+    "radial_pulse"
+   ],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"radial_pulse\"]}",
+   "seconds": 0.34
+  },
+  {
+   "split": "final",
+   "sentence": "He's awake, or maybe not, I don't know.",
+   "expected": [],
+   "unclear": [
+    "consciousness"
+   ],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"consciousness\"]}",
+   "seconds": 0.34
+  },
+  {
+   "split": "final",
+   "sentence": "She is awake, breathing 24 times a minute, has a good pulse but can't walk.",
+   "expected": [
+    "consciousness=yes",
+    "breathing=yes",
+    "respiratory_rate=24",
+    "radial_pulse=yes",
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She is awake\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"breathing 24 times a minute\",\"field\":\"respiratory_rate\",\"value\":\"24\"},{\"evidence\":\"has a good pulse\",\"field\":\"radial_pulse\",\"value\":\"yes\"},{\"evidence\":\"can't walk\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 2.15
+  },
+  {
+   "split": "unseen",
+   "sentence": "She looks at me and nods when I ask her something.",
+   "expected": [
+    "consciousness=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She looks at me\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"nods when I ask her something\",\"field\":\"consciousness\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 7.89
+  },
+  {
+   "split": "unseen",
+   "sentence": "There is no answer when I speak to him.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"There is no answer\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.75
+  },
+  {
+   "split": "unseen",
+   "sentence": "He is knocked out cold.",
+   "expected": [
+    "consciousness=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He is knocked out cold\",\"field\":\"consciousness\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.73
+  },
+  {
+   "split": "unseen",
+   "sentence": "She is taking slow breaths on her own.",
+   "expected": [
+    "breathing=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She is taking slow breaths on her own\",\"field\":\"breathing\",\"value\":\"yes\"},{\"evidence\":\"on her own\",\"field\":\"breathing_after_airway\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.38
+  },
+  {
+   "split": "unseen",
+   "sentence": "I don't hear or feel any breathing.",
+   "expected": [
+    "breathing=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I don't hear or feel any breathing\",\"field\":\"breathing\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.83
+  },
+  {
+   "split": "unseen",
+   "sentence": "He can stand up and walk to the ambulance by himself.",
+   "expected": [
+    "walking=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He can stand up and walk to the ambulance by himself\",\"field\":\"walking\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.88
+  },
+  {
+   "split": "unseen",
+   "sentence": "She is too weak to walk.",
+   "expected": [
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"too weak to walk\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.67
+  },
+  {
+   "split": "unseen",
+   "sentence": "Both legs are trapped, he can't get up.",
+   "expected": [
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Both legs are trapped\",\"field\":\"walking\",\"value\":\"no\"},{\"evidence\":\"he can't get up\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.12
+  },
+  {
+   "split": "unseen",
+   "sentence": "I can feel his pulse at the wrist.",
+   "expected": [
+    "radial_pulse=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I can feel his pulse at the wrist\",\"field\":\"radial_pulse\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 0.84
+  },
+  {
+   "split": "unseen",
+   "sentence": "Nothing at the wrist, there is no pulse.",
+   "expected": [
+    "radial_pulse=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"there is no pulse\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.72
+  },
+  {
+   "split": "unseen",
+   "sentence": "I counted 34 breaths in one minute.",
+   "expected": [
+    "respiratory_rate=34"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"34 breaths in one minute\",\"field\":\"respiratory_rate\",\"value\":\"over_30\"}],\"ambiguous\":[]}",
+   "seconds": 0.92
+  },
+  {
+   "split": "unseen",
+   "sentence": "Her breathing rate is below 30.",
+   "expected": [
+    "respiratory_rate=under_30"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Her breathing rate is below 30\",\"field\":\"respiratory_rate\",\"value\":\"under_30\"}],\"ambiguous\":[]}",
+   "seconds": 0.91
+  },
+  {
+   "split": "unseen",
+   "sentence": "The capillary refill is about one second.",
+   "expected": [
+    "capillary_refill=1"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"about one second\",\"field\":\"capillary_refill\",\"value\":\"1\"}],\"ambiguous\":[]}",
+   "seconds": 0.76
+  },
+  {
+   "split": "unseen",
+   "sentence": "Colour comes back after more than 2 seconds.",
+   "expected": [
+    "capillary_refill=over_2"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Colour comes back after more than 2 seconds\",\"field\":\"capillary_refill\",\"value\":\"over_2\"}],\"ambiguous\":[]}",
+   "seconds": 0.97
+  },
+  {
+   "split": "unseen",
+   "sentence": "I tilted her head back and now she breathes.",
+   "expected": [
+    "breathing_after_airway=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"I tilted her head back\",\"field\":\"breathing_after_airway\",\"value\":\"yes\"},{\"evidence\":\"she breathes\",\"field\":\"breathing\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.24
+  },
+  {
+   "split": "unseen",
+   "sentence": "Airway is open, still not breathing.",
+   "expected": [
+    "breathing_after_airway=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Airway is open\",\"field\":\"breathing_after_airway\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 0.81
+  },
+  {
+   "split": "unseen",
+   "sentence": "This one is red, immediate.",
+   "expected": [
+    "triage=red"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"red\",\"field\":\"triage\",\"value\":\"red\"},{\"evidence\":\"immediate\",\"field\":\"request\",\"value\":\"yes\"}],\"ambiguous\":[]}",
+   "seconds": 1.08
+  },
+  {
+   "split": "unseen",
+   "sentence": "I tag patient 3 green.",
+   "expected": [
+    "patient=3",
+    "triage=green"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"tagged patient 3 green\",\"field\":\"triage\",\"value\":\"green\"}],\"ambiguous\":[]}",
+   "seconds": 0.79
+  },
+  {
+   "split": "unseen",
+   "sentence": "Please send an ambulance to the tunnel.",
+   "expected": [
+    "request=yes"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.27
+  },
+  {
+   "split": "unseen",
+   "sentence": "His arm is burned.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"His arm is burned\",\"field\":\"patient\",\"value\":\"1\"}],\"ambiguous\":[]}",
+   "seconds": 0.74
+  },
+  {
+   "split": "unseen",
+   "sentence": "There is glass everywhere.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.25
+  },
+  {
+   "split": "unseen",
+   "sentence": "She has a big cut on her leg.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.26
+  },
+  {
+   "split": "unseen",
+   "sentence": "The bus is on fire.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.25
+  },
+  {
+   "split": "unseen",
+   "sentence": "He is an old man with a grey jacket.",
+   "expected": [],
+   "unclear": [],
+   "answer": "{\"facts\":[],\"ambiguous\":[]}",
+   "seconds": 0.27
+  },
+  {
+   "split": "unseen",
+   "sentence": "I think he might be breathing, I'm not sure.",
+   "expected": [],
+   "unclear": [
+    "breathing"
+   ],
+   "answer": "{\"facts\":[],\"ambiguous\":[\"breathing\"]}",
+   "seconds": 0.34
+  },
+  {
+   "split": "unseen",
+   "sentence": "He is awake and breathing, but there is no radial pulse.",
+   "expected": [
+    "consciousness=yes",
+    "breathing=yes",
+    "radial_pulse=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"He is awake and breathing\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"there is no radial pulse\",\"field\":\"radial_pulse\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.28
+  },
+  {
+   "split": "unseen",
+   "sentence": "Patient 6 breathes 22 times per minute, refill 3 seconds, red.",
+   "expected": [
+    "patient=6",
+    "respiratory_rate=22",
+    "breathing=yes",
+    "capillary_refill=3",
+    "triage=red"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"Patient 6\",\"field\":\"patient\",\"value\":\"5\"}],\"ambiguous\":[]}",
+   "seconds": 0.78
+  },
+  {
+   "split": "unseen",
+   "sentence": "She obeys my commands but cannot walk.",
+   "expected": [
+    "consciousness=yes",
+    "walking=no"
+   ],
+   "unclear": [],
+   "answer": "{\"facts\":[{\"evidence\":\"She obeys my commands\",\"field\":\"consciousness\",\"value\":\"yes\"},{\"evidence\":\"cannot walk\",\"field\":\"walking\",\"value\":\"no\"}],\"ambiguous\":[]}",
+   "seconds": 1.07
+  }
+ ]
+}
