@@ -269,6 +269,9 @@ Unity → *Window → General → Test Runner*
   Die Autos 08–14 unter `Traffic` stehen versetzt mit nur etwa 20 cm Abstand. `Barrier_Front` und `Barrier_Back` sind
   unsichtbare Box Collider dahinter und nur die Absicherung. Wer diese Fahrzeuge verschiebt, sollte danach die
   PlayMode-Tests laufen lassen.
+- **Dunst:** Versteckt die leeren Tunnelausgänge. Einstellung unter *Window → Rendering → Lighting → Environment → Fog*
+  (Linear, 4 m bis 30 m). Die `Main Camera` im XR Origin hat statt des Himmels dieselbe Farbe als Hintergrund. Wer eine
+  der beiden Farben ändert, muss die andere mitändern.
 - **Fahrtrichtung:** Rechtsverkehr. Autos mit negativem x fahren vom Start weg, Autos mit positivem x kommen entgegen (wie der Bus).
 - **Autos:** 14 Stück, Prefabs aus `Assets/MciTriage/Art/Vehicles/CarPack/Prefabs`, jedes mit einem Box Collider. Quelle:
   „Generic passenger car pack“ von Comrade1280, Sketchfab, CC BY 4.0,
