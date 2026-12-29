@@ -22,18 +22,32 @@ namespace MciTriage.Runtime
         /// <summary>Why the rules answered the last request; empty if the language model did.</summary>
         public string LastFallbackReason { get; private set; } = string.Empty;
 
+        /// <summary>Loads the language model in advance, so that the first sentence does not run into the timeout.</summary>
+        public IEnumerator Warmup(Action<bool> done)
+        {
+            using (var request = Post("/api/generate", OllamaProtocol.BuildWarmup(model), 60))
+            {
+                yield return request.SendWebRequest();
+                done(request.result == UnityWebRequest.Result.Success);
+            }
+        }
+
+        private UnityWebRequest Post(string path, string json, int timeout) =>
+            new UnityWebRequest(serverUrl + path, UnityWebRequest.kHttpVerbPOST)
+            {
+                uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json)) { contentType = "application/json" },
+                downloadHandler = new DownloadHandlerBuffer(),
+                timeout = timeout,
+            };
+
         public IEnumerator Understand(string transcript, Action<VoiceExtraction> done)
         {
             var rules = RuleBasedExtractor.Extract(transcript);
             VoiceExtraction result = null;
             LastFallbackReason = string.Empty;
 
-            using (var request = new UnityWebRequest(serverUrl + "/api/chat", UnityWebRequest.kHttpVerbPOST))
+            using (var request = Post("/api/chat", OllamaProtocol.BuildRequest(transcript, model), timeoutSeconds))
             {
-                request.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(OllamaProtocol.BuildRequest(transcript, model)));
-                request.downloadHandler = new DownloadHandlerBuffer();
-                request.SetRequestHeader("Content-Type", "application/json");
-                request.timeout = timeoutSeconds;
                 yield return request.SendWebRequest();
 
                 if (request.result != UnityWebRequest.Result.Success) LastFallbackReason = request.error;

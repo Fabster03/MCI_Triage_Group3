@@ -65,3 +65,13 @@ Unfallschäden an Bus und PKW mit dem Deform-Package (Details in der Haupt-READM
   ohne eigenes Feld steht die Punktzahl über dem Feedback.
 - Ergebnis wird bisher nur per `Debug.Log` ausgegeben, noch nicht im `EventLog`/`TriageEvaluator`.
 - Tests: `Tests/EditMode/CommunicationScorerTests.cs`.
+
+## Voice communication (test scene, not in the MainScene yet)
+
+- Setup: download the Whisper model (`Assets/StreamingAssets/Whisper/README.md`), install [Ollama](https://ollama.com)
+  and run `ollama pull llama3.2:3b`. Without Ollama the offline rules answer; without the Whisper model nothing works.
+- Try it: open `Assets/Scenes/VoiceTestScene.unity`, press Play, choose a patient, hold SPACE and speak English.
+- `VoiceConversation` records and recognizes speech, `VoiceUnderstanding` extracts facts, `VoiceReportScorer` gives 0-10 points.
+  Unclear speech is answered with "Please repeat that."; missing information never is.
+- Log: one JSON line per utterance in `<persistentDataPath>/MciTriageLogs/*_voice.jsonl` (text only, no audio).
+- `please_repeat.wav` is a placeholder made with the macOS voice "Samantha"; replace it with an own recording.

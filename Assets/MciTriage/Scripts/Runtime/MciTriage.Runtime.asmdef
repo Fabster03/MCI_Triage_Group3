@@ -3,6 +3,7 @@
     "rootNamespace": "MciTriage.Runtime",
     "references": [
         "MciTriage.Core",
+        "com.whisper.unity",
         "UnityEngine.UI",
         "Unity.XR.Interaction.Toolkit",
         "Unity.XR.CoreUtils"
