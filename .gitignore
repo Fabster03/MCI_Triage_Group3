@@ -144,3 +144,7 @@ desktop.ini
 *.synctex.gz
 *.toc
 *.xdv
+
+# Speech recognition model (488 MB, above the GitHub limit of 100 MB) - download it locally
+/[Aa]ssets/StreamingAssets/Whisper/*.bin
+/[Aa]ssets/StreamingAssets/Whisper/*.bin.meta
