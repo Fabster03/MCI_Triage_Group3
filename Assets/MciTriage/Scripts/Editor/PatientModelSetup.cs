@@ -77,6 +77,24 @@ namespace MciTriage.EditorTools
                     },
                 }
             },
+            {
+                "P03", new ModelInfo
+                {
+                    Folder = "Assets/MciTriage/Art/Patients/P03",
+                    Fbx = "testpatient003_writhing.fbx", // Mixamo "Writhing In Pain", with skin
+                    Lying = true,
+                    BodyHeight = 1.82f,
+                    Materials = new Dictionary<string, (string, string, bool, bool)>
+                    {
+                        { "p03", ("middleage_darkskinned_male_diffuse", null, false, false) },
+                        { "male_casualsuit01", ("male_casualsuit01_diffuse", "male_casualsuit01_normal", false, true) },
+                        { "shoes01", ("shoes01_diffuse", "shoes01_normal", false, false) },
+                        { "afro01", ("afro_diffuse", null, true, true) },
+                        { "eyebrow001", ("eyebrow001", null, true, true) },
+                        { "low-poly", ("brown_eye", null, false, false) },
+                    },
+                }
+            },
         };
 
         private const string FirstState = "StandUp";
@@ -343,6 +361,10 @@ namespace MciTriage.EditorTools
 
         private static void ConfigureImporter(ModelInfo info)
         {
+            // Create the materials first: this can reimport the FBX, which would drop unsaved importer settings.
+            foreach (var pair in info.Materials)
+                GetOrCreateMaterial(info, pair.Key, pair.Value.diffuse, pair.Value.normal, pair.Value.alphaClip, pair.Value.doubleSided);
+
             var importer = (ModelImporter)AssetImporter.GetAtPath(info.FbxPath);
             importer.animationType = ModelImporterAnimationType.Generic;
             importer.importAnimation = true;

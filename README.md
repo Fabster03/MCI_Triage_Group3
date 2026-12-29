@@ -110,8 +110,8 @@ Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen St
   `%USERPROFILE%\AppData\LocalLow\<Company>\<Product>\MciTriageLogs\`.
 
 Die Logik (`Scripts/Core`) hat **keine Unity-Abhängigkeit** und ist vollständig getestet. Die Darstellung kann
-ausgetauscht werden (z. B. Mixamo-Figuren statt Kapseln), ohne die Logik anzufassen. P01 nutzt bereits ein
-Charaktermodell (`Assets/MciTriage/Art/Patients/P01/`), P02–P05 sind noch Kapseln.
+ausgetauscht werden (z. B. Mixamo-Figuren statt Kapseln), ohne die Logik anzufassen. P01, P02 und P03 nutzen bereits
+Charaktermodelle (`Assets/MciTriage/Art/Patients/<ID>/`), P04 und P05 sind noch Kapseln.
 
 ---
 
@@ -233,10 +233,10 @@ eigene Fragen).
 
 Unity → *Window → General → Test Runner*
 
-- **EditMode (61 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
+- **EditMode (66 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
   Protokolltreue; Communication-Scorer; Sound-Generator (Länge, Schleifen ohne Knacken, Sirenen-Verlauf);
   Zusammenfassungs-CSV; Lernhinweise im Debriefing
-- **PlayMode (4 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
+- **PlayMode (5 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
   FINISH, prüft den Report; `PatientWalkTests` prüft die Geh-Animation des P01-Charakters;
   `SoundAndUserTestTests` prüft Sound in der Szene (Atmung folgt den Befunden, Rufe nur bei ansprechbaren Patienten)
   sowie Teilnehmer-ID, Übungsdurchlauf und `sessions_summary.csv`
