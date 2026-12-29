@@ -110,8 +110,8 @@ Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen St
   `%USERPROFILE%\AppData\LocalLow\<Company>\<Product>\MciTriageLogs\`.
 
 Die Logik (`Scripts/Core`) hat **keine Unity-Abhängigkeit** und ist vollständig getestet. Die Darstellung kann
-ausgetauscht werden (z. B. Mixamo-Figuren statt Kapseln), ohne die Logik anzufassen. P01 bis P04 nutzen bereits
-Charaktermodelle (`Assets/MciTriage/Art/Patients/<ID>/`), P05 ist noch eine Kapsel.
+ausgetauscht werden (z. B. Mixamo-Figuren statt Kapseln), ohne die Logik anzufassen. Alle fünf Patienten nutzen
+Charaktermodelle (`Assets/MciTriage/Art/Patients/<ID>/`).
 
 ---
 
@@ -168,7 +168,7 @@ mehr durch sie hindurchlaufen – auch nicht mit WASD im Simulator oder beim ech
 4,5 m herankommt – aus der Ferne muss man die Verletzten selbst entdecken. Die Tafel steht blickdicht rechts vom
 Startpunkt, damit sie nicht die Sicht in den Tunnel verdeckt.
 
-**P04 (atmet erst nach *Open airway*):** Solange ein Patient nicht atmet, steht seine Animation still und die Haut ist
+**P04 (atmet erst nach *Open airway*) und P05 (atmet auch danach nicht):** Solange ein Patient nicht atmet, steht seine Animation still und die Haut ist
 bläulich eingefärbt. Sobald er atmet, läuft die Animation und die Haut wird normal (`PatientAvatar.ApplyVisuals`).
 
 **Werte ändern:** In Unity eine Datei in `Assets/MciTriage/Data/Patients/` anklicken → Inspector.

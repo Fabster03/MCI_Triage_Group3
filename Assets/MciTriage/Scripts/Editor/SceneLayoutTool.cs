@@ -26,7 +26,7 @@ namespace MciTriage.EditorTools
         {
             // At the car (car: x -0.2..3.5, z -10.7..-6.1, front towards the bus).
             { "P01", (new Vector3(4.6f, 0f, -7.6f), -28f) },  // car driver, walks around beside his car, faces the trainee
-            { "P05", (new Vector3(-0.6f, 0f, -10.0f), 200f) }, // trapped under the front-left of the car
+            { "P05", (new Vector3(-0.25f, 0f, -10.0f), 200f) }, // trapped under the front-left of the car
             // Around the bus (bus: x -0.2..3.2, z -23.5..-11.1).
             { "P03", (new Vector3(-1.3f, 0f, -15.5f), 85f) },  // bus driver, on the road along the left side of the bus
             { "P02", (new Vector3(4.4f, 0f, -16.8f), 100f) },  // right side of the bus, hidden behind the car from the start

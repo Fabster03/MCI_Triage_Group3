@@ -115,6 +115,23 @@ namespace MciTriage.EditorTools
                     },
                 }
             },
+            {
+                "P05", new ModelInfo
+                {
+                    Folder = "Assets/MciTriage/Art/Patients/P05",
+                    Fbx = "testpatient005_sleeping.fbx", // Mixamo "Sleeping Idle", with skin
+                    Lying = true,
+                    BodyHeight = 1.75f,
+                    Materials = new Dictionary<string, (string, string, bool, bool)>
+                    {
+                        { "p05", ("old_lightskinned_male_diffuse", null, false, false) },
+                        { "male_worksuit01", ("male_worksuit01_diffuse", "male_worksuit01_normal", false, true) },
+                        { "shoes03", ("shoes03_diffuse", null, false, false) },
+                        { "eyebrow002", ("eyebrow002", null, true, true) },
+                        { "low-poly", ("brown_eye", null, false, false) },
+                    },
+                }
+            },
         };
 
         private const string FirstState = "StandUp";

@@ -62,10 +62,13 @@ namespace MciTriage.Tests
             yield return null;
             Assert.AreEqual(TriageCategory.Immediate, controller.Session.GetAssignedCategory("P03"));
 
-            // Non-walking patients lie down at runtime (P05 is still a capsule, the others have character models).
+            // Non-walking patients lie down: their head is close to the road.
             yield return new WaitForSeconds(0.8f);
-            var body = avatars.Single(a => a.PatientId == "P05").transform.Find("Body");
-            Assert.Greater(Mathf.Abs(body.localEulerAngles.z), 45f);
+            foreach (var lying in avatars.Where(a => !a.Patient.initialFindings.ToFindings().CanWalk))
+            {
+                var head = lying.GetComponentsInChildren<Transform>().First(t => t.name.EndsWith("Head"));
+                Assert.Less(head.position.y - lying.transform.position.y, 0.6f, lying.PatientId);
+            }
 
             // Tag P01 (walking wounded) green via its own panel; P03's panel closes.
             var p01 = avatars.Single(a => a.PatientId == "P01");
