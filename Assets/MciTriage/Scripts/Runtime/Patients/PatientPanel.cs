@@ -116,6 +116,8 @@ namespace MciTriage.Runtime
             _assessmentResults[type].text = FormatAssessment(type, value);
             SetStatus("");
 
+            if (type == AssessmentType.Ambulation && value == "no") _avatar.GetComponent<PatientAudio>().AnswerCannotWalk();
+
             // Walking patients show it: the panel closes, the patient walks a few steps and the panel reopens.
             if (type == AssessmentType.Ambulation && value == "yes" && _avatar.CanDemonstrateWalk)
             {

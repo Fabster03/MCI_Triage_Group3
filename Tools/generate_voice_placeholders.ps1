@@ -18,17 +18,18 @@ $root = Join-Path $PSScriptRoot "..\Assets\MciTriage\Audio\Resources\MciTriageVo
 # Only conscious patients speak (P04 and P05 are unresponsive).
 $patients = @(
     @{ Id = "P01"; Male = $true;  Rate = 2;  Lines = @(
-        "Hey! Over here! What happened? My head is bleeding!",
+        "Hey! Over here! What happened? People are hurt!",
         "I'm okay, I'm okay. Help the others, please!",
         "Is anyone in charge here? I need to call my wife!") },
     @{ Id = "P02"; Male = $false; Rate = 0;  Lines = @(
         "Help! Please, my leg!",
-        "It hurts so much. I can't stand up.",
-        "Please, don't leave me here!") },
+        "It hurts so much.",
+        "Please, don't leave me here!",
+        "I can't stand up.") },
     @{ Id = "P03"; Male = $true;  Rate = -3; Lines = @(
+        "Help... please.",
         "I... can't... breathe.",
-        "My chest... it hurts.",
-        "Help... please.") }
+        "My chest... it hurts.") }
 )
 
 $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer

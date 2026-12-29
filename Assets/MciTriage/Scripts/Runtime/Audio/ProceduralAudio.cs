@@ -13,45 +13,6 @@ namespace MciTriage.Runtime
     {
         public const int SampleRate = 22050;
 
-        // ------------------------------------------------------------------ breathing
-
-        /// <summary>
-        /// One breath cycle (inhale, exhale, pause) lasting exactly 60 / <paramref name="respiratoryRate"/> seconds,
-        /// meant to be looped. <paramref name="snoring"/> adds a low rattle (airway only just opened).
-        /// Returns an empty array for a rate of 0 (not breathing).
-        /// </summary>
-        public static float[] BreathCycle(int respiratoryRate, bool snoring, int seed = 11)
-        {
-            if (respiratoryRate <= 0) return Array.Empty<float>();
-            int rate = Mathf.Clamp(respiratoryRate, 4, 60);
-            float cycle = 60f / rate;
-            int n = Mathf.RoundToInt(cycle * SampleRate);
-            var data = new float[n];
-
-            // Inhale and exhale get shorter when breathing fast, but never longer than a calm breath.
-            float inhale = Mathf.Min(0.40f * cycle, 1.1f);
-            float exhaleStart = inhale + Mathf.Min(0.05f * cycle, 0.15f);
-            float exhale = Mathf.Min(0.48f * cycle, 1.5f);
-
-            var rng = new System.Random(seed);
-            float lp = 0f;
-            for (int i = 0; i < n; i++)
-            {
-                float t = (float)i / SampleRate;
-                float env, brightness;
-                if (t < inhale) { env = Bell(t / inhale); brightness = 0.30f; }
-                else if (t >= exhaleStart && t < exhaleStart + exhale) { env = 0.8f * Bell((t - exhaleStart) / exhale); brightness = 0.16f; }
-                else { env = 0f; brightness = 0.2f; }
-
-                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
-                lp += brightness * (white - lp); // one-pole low-pass: airy hiss
-                float s = lp * env;
-                if (snoring && t < inhale) s *= 0.45f + 0.55f * Mathf.Abs(Mathf.Sin(Mathf.PI * 2f * 38f * t));
-                data[i] = s;
-            }
-            return Normalize(data, 0.9f);
-        }
-
         // ------------------------------------------------------------------ ambience
 
         /// <summary>Tunnel background: deep rumble (brown noise) plus a faint ventilation hum. Loopable.</summary>
@@ -67,21 +28,6 @@ namespace MciTriage.Runtime
                 float swell = 0.85f + 0.15f * Mathf.Sin(Mathf.PI * 2f * 0.125f * t);
                 return brown * swell + hum;
             }, 0.6f);
-        }
-
-        /// <summary>Hissing radiator / leaking coolant of the crashed car. Loopable.</summary>
-        public static float[] Hiss(float seconds = 4f, int seed = 5)
-        {
-            var rng = new System.Random(seed);
-            float lp = 0f;
-            return Loop(seconds, 0.4f, t =>
-            {
-                float white = (float)(rng.NextDouble() * 2.0 - 1.0);
-                lp += 0.08f * (white - lp);
-                float high = white - lp; // high-pass = white minus its low part
-                float flutter = 0.7f + 0.3f * Mathf.Sin(Mathf.PI * 2f * 0.5f * t) * Mathf.Sin(Mathf.PI * 2f * 3.1f * t);
-                return high * flutter;
-            }, 0.7f);
         }
 
         /// <summary>
@@ -107,18 +53,6 @@ namespace MciTriage.Runtime
             return Normalize(data, 0.8f);
         }
 
-        /// <summary>Siren volume (0..1) over scenario time: from 5 s on the ambulance approaches, stays and drives off, every 120 s.</summary>
-        public static float SirenEnvelope(double scenarioSeconds)
-        {
-            const double start = 5, rise = 20, hold = 25, fall = 15, period = 120;
-            if (scenarioSeconds < start) return 0f;
-            double t = (scenarioSeconds - start) % period;
-            if (t < rise) return (float)(t / rise);
-            if (t < rise + hold) return 1f;
-            if (t < rise + hold + fall) return (float)(1 - (t - rise - hold) / fall);
-            return 0f;
-        }
-
         // ------------------------------------------------------------------ UI feedback
 
         public static float[] Click() => Tone(new[] { 1800f }, 0.035f, 120f, 0.6f);
@@ -139,13 +73,6 @@ namespace MciTriage.Runtime
             var clip = AudioClip.Create(name, Mathf.Max(1, data.Length), 1, SampleRate, false);
             if (data.Length > 0) clip.SetData(data, 0);
             return clip;
-        }
-
-        /// <summary>Smooth 0 → 1 → 0 bump on x in [0, 1].</summary>
-        private static float Bell(float x)
-        {
-            float s = Mathf.Sin(Mathf.PI * Mathf.Clamp01(x));
-            return s * s;
         }
 
         private static int Periods(float freq, float seconds) => Mathf.Max(1, Mathf.RoundToInt(freq * seconds));

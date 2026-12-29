@@ -113,7 +113,12 @@ namespace MciTriage.Runtime
             if (interactable != null) interactable.selectEntered.AddListener(_ => OpenPanel());
         }
 
-        public void OpenPanel() => _panel.Open();
+        /// <summary>The trainee clicked "Examine" (or the body): open the menu, the patient answers.</summary>
+        public void OpenPanel()
+        {
+            _panel.Open();
+            GetComponent<PatientAudio>().AnswerExamine();
+        }
 
         private void Update()
         {

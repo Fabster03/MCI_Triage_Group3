@@ -79,7 +79,7 @@ Link aktivieren), dann in Unity **Play**. Der Simulator startet in dem Fall nich
 | `1d5e2b2` | **Szenen-Layout:** Patienten um PKW und Bus verteilt (Suchen nötig), Collider an Bus und PKW, Augenhöhe im Simulator 1,67 m statt 1,48 m; Menü *MCI Triage → Apply Scene Layout* |
 | `ee58db2` | **Feinschliff:** Tafel blickdicht und rechts vom Start (verdeckt nicht mehr P01), Patienten-Labels erst ab 4,5 m Nähe |
 | `c014353` | **Kopf-Kollision:** auch WASD im Simulator und echtes Laufen im Raum führen nicht mehr durch Bus, PKW und Tunnelwände |
-| *neu* | **Sound-Mix:** Rauschen am PKW deutlich leiser und gedämpft (nur noch nah am Auto), Sirene ab 5 s statt 20 s, Atmung bis 4 m, Rufe tragen weiter |
+| *neu* | **Sound vereinfacht:** Zischen am PKW und Atemgeräusche entfernt, Sirene durchgehend und gleich laut. Selbst aufgenommene Stimmen, jeder Satz hat einen festen Moment (Ruf / Examine / nach dem Tag) |
 
 Alles Projekteigene liegt unter **`Assets/MciTriage/`**. Details zur internen Struktur:
 [`Assets/MciTriage/README.md`](Assets/MciTriage/README.md).
@@ -153,7 +153,7 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 
 | | Beschreibung | Schlüsselbefund | START |
 |---|---|---|---|
-| P01 | Mann ~35, Fahrer des PKW, läuft neben seinem Auto herum, stark blutende Kopfplatzwunde | gehfähig | 🟢 Grün (Falle für Übertriage) |
+| P01 | Mann ~35, Fahrer des PKW, läuft neben seinem Auto herum, keine sichtbaren Verletzungen, aufgeregt | gehfähig | 🟢 Grün |
 | P02 | Frau ~58, offene Unterschenkelfraktur, blutet | AF 24, Puls tastbar, folgt Aufforderungen | 🟡 Gelb → 🔴 Rot nach 150 s, **außer Blutung wurde gestillt** |
 | P03 | Busfahrer ~45, Thoraxtrauma | AF 36/min | 🔴 Rot |
 | P04 | Frau ~22, hinten aus dem Bus geschleudert, liegt reglos neben dem Heck zwischen Bus und SUV, keine sichtbare Atmung | atmet erst nach Atemwege freimachen | 🔴 Rot |
@@ -203,15 +203,18 @@ keine Audiodateien mit Lizenzfragen. Die Szene muss dafür nicht geändert werde
 | Geräusch | Wo | Verhalten |
 |---|---|---|
 | Tunnel-Ambiente | überall (2D) | tiefes Rauschen + Lüftungsbrummen, Dauerschleife |
-| Sirene (Martinshorn) | überall (2D) | ab 5 s nach START: kommt näher (20 s), bleibt (25 s), fährt weg; alle 120 s |
-| Zischen | am PKW (3D), leise und gedämpft | Kühler/Kühlwasser, nur in der Nähe des Autos hörbar (bis ca. 6 m) |
-| Atmung | am Patienten (3D) | Schleife mit der **aktuellen Atemfrequenz** (P03: 36/min), hörbar, wenn man neben dem Patienten steht (≤ 4 m). Keine Atmung = still; nach *Open airway* bei P04 schnarchende Atmung |
-| Rufe | am Patienten (3D) | nur ansprechbare Patienten (P01–P03), zufällig alle 7–14 s; nach dem Taggen seltener |
+| Sirene (Martinshorn) | überall (2D) | durchgehend und gleich laut, von START bis zum Ende des Szenarios |
+| Rufe | am Patienten (3D) | nur ansprechbare Patienten (P01–P03), erster Ruf 2 s (P01), 5 s (P02), 8 s (P03) nach START, dann 15–30 s Pause, mit Triage-Tag 30–60 s |
 | UI | 2D | Klick bei jedem Button, Bestätigung beim Taggen, Piepton bei START, fallender Ton bei Ende |
 
+**Welcher Satz wann kommt:** `_01` = Rufe nach START, bis man den Patienten untersucht. `_02` = sofort beim Klick auf
+*Examine*, danach statt `_01`. `_03` = etwa 1 s nach dem Triage-Tag, danach statt `_02`. `_04` hat nur P02: „I can't stand
+up“, sofort nach *Ask to walk*. Code: `PatientAudio`.
+
 **Stimmen austauschen:** Die Rufe liegen unter `Assets/MciTriage/Audio/Resources/MciTriageVoices/<PatientId>/`.
-Es sind Platzhalter aus der Windows-Sprachausgabe (Skript: `Tools/generate_voice_placeholders.ps1`). Besser:
-selbst einsprechen (Handy reicht, WAV mono), gleich benennen und die Dateien ersetzen. Es wird automatisch alles
+Es sind eigene Aufnahmen (Handy, zugeschnitten und in der Lautstärke angeglichen). Zum Austauschen neue Dateien
+(WAV mono) gleich benennen und ersetzen. Achtung: `Tools/generate_voice_placeholders.ps1` erzeugt die früheren
+Computerstimmen und überschreibt dabei die Aufnahmen. Es wird automatisch alles
 geladen, was im Ordner liegt. Lautstärken sind am `SceneAudio`-Component einstellbar (im Play-Mode am
 `ScenarioController`-Objekt).
 
@@ -237,12 +240,12 @@ eigene Fragen).
 
 Unity → *Window → General → Test Runner*
 
-- **EditMode (66 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
-  Protokolltreue; Communication-Scorer; Sound-Generator (Länge, Schleifen ohne Knacken, Sirenen-Verlauf);
+- **EditMode (59 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
+  Protokolltreue; Communication-Scorer; Sound-Generator (Länge, Schleifen ohne Knacken);
   Zusammenfassungs-CSV; Lernhinweise im Debriefing
-- **PlayMode (6 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
+- **PlayMode (7 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
   FINISH, prüft den Report; `PatientWalkTests` prüft die Geh-Animation des P01-Charakters;
-  `SoundAndUserTestTests` prüft Sound in der Szene (Atmung folgt den Befunden, Rufe nur bei ansprechbaren Patienten)
+  `SoundAndUserTestTests` prüft Sound in der Szene (Sirene gleichmäßig, Rufe nur bei ansprechbaren Patienten und passend zu Examine und Tag, P04 atmet nach *Open airway*)
   sowie Teilnehmer-ID, Übungsdurchlauf und `sessions_summary.csv`
 
 ---

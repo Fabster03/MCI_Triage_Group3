@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patientId: P01
   displayName: Patient 1
-  description: 'Male, approx. 35, driver of the car. Walking around next to his car, heavily bleeding scalp laceration, face covered in blood, agitated.'
+  description: 'Male, approx. 35, driver of the car. Walking around next to his car, no visible injuries, agitated.'
   initialFindings:
     canWalk: 1
     isBreathing: 1
