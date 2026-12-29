@@ -30,7 +30,7 @@ namespace MciTriage.EditorTools
             // Around the bus (bus: x -0.2..3.2, z -23.5..-11.1).
             { "P03", (new Vector3(-1.3f, 0f, -15.5f), 85f) },  // bus driver, on the road along the left side of the bus
             { "P02", (new Vector3(4.4f, 0f, -16.8f), 100f) },  // right side of the bus, hidden behind the car from the start
-            { "P04", (new Vector3(1.0f, 0f, -25.6f), 75f) },   // thrown out at the back of the bus, hidden behind it
+            { "P04", (new Vector3(3.72f, 0f, -22.7f), 0f) },  // beside the rear of the bus, hidden by the SUV, reachable from behind
         };
 
         /// <summary>

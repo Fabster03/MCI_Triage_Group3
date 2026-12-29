@@ -156,12 +156,13 @@ Werte sind ein erster Entwurf und sollten fachlich geprüft werden.
 | P01 | Mann ~35, Fahrer des PKW, läuft neben seinem Auto herum, stark blutende Kopfplatzwunde | gehfähig | 🟢 Grün (Falle für Übertriage) |
 | P02 | Frau ~58, offene Unterschenkelfraktur, blutet | AF 24, Puls tastbar, folgt Aufforderungen | 🟡 Gelb → 🔴 Rot nach 150 s, **außer Blutung wurde gestillt** |
 | P03 | Busfahrer ~45, Thoraxtrauma | AF 36/min | 🔴 Rot |
-| P04 | Frau ~22, hinten aus dem Bus geschleudert, liegt reglos hinter dem Heck, keine sichtbare Atmung | atmet erst nach Atemwege freimachen | 🔴 Rot |
+| P04 | Frau ~22, hinten aus dem Bus geschleudert, liegt reglos neben dem Heck zwischen Bus und SUV, keine sichtbare Atmung | atmet erst nach Atemwege freimachen | 🔴 Rot |
 | P05 | Mann ~70, eingeklemmt, schweres Kopftrauma | atmet auch nach Freimachen nicht | ⚫ Schwarz |
 
 **Wo sie liegen** (Menü *MCI Triage → Apply Scene Layout*, Positionen in `SceneLayoutTool.cs`): Zwei am PKW –
 P01 steht rechts neben dem Auto, P05 liegt eingeklemmt unter der linken Front. Drei am Bus – P03 links neben
-dem Bus, P02 rechts daneben (vom Start aus hinter dem Auto verdeckt), P04 hinter dem Heck. Man sieht also nicht
+dem Bus, P02 rechts daneben (vom Start aus hinter dem Auto verdeckt), P04 neben dem Heck, verdeckt durch den SUV
+(`Car_03_SUV`) und nur von hinten erreichbar. Man sieht also nicht
 alle auf einen Blick und muss um die Fahrzeuge herumgehen. Bus und PKW haben Box-Collider, man kann nicht
 mehr durch sie hindurchlaufen – auch nicht mit WASD im Simulator oder beim echten Laufen im Raum: `HeadCollision`
 (hängt sich zur Laufzeit ans XR-Rig) schiebt das Rig zurück, sobald der Körper in einer Box steckt. Die Namensschilder („Patient 1 / Examine“) erscheinen erst, wenn man näher als
@@ -239,7 +240,7 @@ Unity → *Window → General → Test Runner*
 - **EditMode (66 Tests):** START-Zweige inkl. Grenzwerte, Zeitlimit, Verschlechterung, Unter-/Übertriage,
   Protokolltreue; Communication-Scorer; Sound-Generator (Länge, Schleifen ohne Knacken, Sirenen-Verlauf);
   Zusammenfassungs-CSV; Lernhinweise im Debriefing
-- **PlayMode (5 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
+- **PlayMode (6 Tests):** `MainSceneSmokeTests` lädt `MainScene`, klickt START, untersucht/triagiert zwei Patienten,
   FINISH, prüft den Report; `PatientWalkTests` prüft die Geh-Animation des P01-Charakters;
   `SoundAndUserTestTests` prüft Sound in der Szene (Atmung folgt den Befunden, Rufe nur bei ansprechbaren Patienten)
   sowie Teilnehmer-ID, Übungsdurchlauf und `sessions_summary.csv`
@@ -264,6 +265,13 @@ Unity → *Window → General → Test Runner*
 - **Assets** (Mixamo-Modelle, Animationen) unter `Assets/MciTriage/Art/` ablegen; keine ZIPs committen.
 - **Tunnel-Collider nicht deaktivieren:** Die drei Box Collider an `DasTunnelAsset` sind Boden und Wände – ohne sie
   fällt das XR-Rig durch den Boden. Der Mesh Collider bleibt aus (*Convex* würde den Tunnel als Block füllen).
+- **Tunnelenden:** `Barrier_Front` ist ein unsichtbarer Box Collider quer durch den Tunnel, damit man nicht hinauslaufen
+  kann. Hinten sperrt der Stau: Die Autos 08–14 unter `Traffic` stehen versetzt mit nur etwa 20 cm Abstand.
+  `Barrier_Back` dahinter ist nur die Absicherung. Wer diese Autos verschiebt, sollte danach die PlayMode-Tests laufen lassen.
+- **Fahrtrichtung:** Rechtsverkehr. Autos mit negativem x fahren vom Start weg, Autos mit positivem x kommen entgegen (wie der Bus).
+- **Autos:** 14 Stück, Prefabs aus `Assets/MciTriage/Art/Vehicles/CarPack/Prefabs`, jedes mit einem Box Collider. Quelle:
+  „Generic passenger car pack“ von Comrade1280, Sketchfab, CC BY 4.0,
+  https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5
 - **„Modified“-Dateien ohne Inhalt:** Unity speichert Dateien mit anderen Zeilenenden (LF statt CRLF). Zeigt
   `git diff` für eine Datei nichts an, ist es nur das – mit `git restore <datei>` zurücksetzen oder ignorieren.
 
@@ -288,7 +296,7 @@ Unity → *Window → General → Test Runner*
 - [x] Alte `Main Camera` deaktiviert (ggf. ganz löschen)
 - [x] Tunnel-Collider (Boden + Wände) aktiviert
 - [x] Echte Fahrzeugmodelle mit Unfallschäden (Deform)
-- [ ] Charaktermodelle für P02–P05 (P01 ist fertig)
+- [x] Charaktermodelle für alle fünf Patienten
 - [x] Patienten um PKW und Bus verteilt (P05 liegt jetzt unter dem Auto), Fahrzeug-Collider, Augenhöhe 1,67 m
 - [ ] P01 ist mit Skalierung 1,19 ca. 1,94 m groß – ggf. auf ~1,10 (≈ 1,80 m) reduzieren
 - [x] Felgen am PKW geprüft: in der Szene sitzen alle vier Räder korrekt (nur der Original-Import war versetzt)

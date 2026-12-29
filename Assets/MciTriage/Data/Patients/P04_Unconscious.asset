@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patientId: P04
   displayName: Patient 4
-  description: 'Female, approx. 22. Thrown out of the rear of the bus, lying motionless on her back behind it, no visible breathing movement.'
+  description: 'Female, approx. 22. Thrown out of the rear of the bus, lying motionless on her back beside it, no visible breathing movement.'
   initialFindings:
     canWalk: 0
     isBreathing: 0
