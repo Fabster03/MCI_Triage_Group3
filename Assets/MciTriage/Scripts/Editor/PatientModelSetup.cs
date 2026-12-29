@@ -31,6 +31,7 @@ namespace MciTriage.EditorTools
             // The model is scaled by its height in the bind pose (T-pose) instead of the head height.
             public bool Lying;
             public float BodyHeight; // only for Lying: body height incl. hair in metres
+            public float AnimationSpeed = 1f; // playback speed of the first animation, e.g. to match the breathing rate
             public bool OpenFractureLowerLeg; // adds a placeholder open fracture (wound, bone, blood) on the upper shin
             // FBX material name -> (diffuse texture, normal map or null, alpha clip, double sided)
             public Dictionary<string, (string diffuse, string normal, bool alphaClip, bool doubleSided)> Materials;
@@ -92,6 +93,25 @@ namespace MciTriage.EditorTools
                         { "afro01", ("afro_diffuse", null, true, true) },
                         { "eyebrow001", ("eyebrow001", null, true, true) },
                         { "low-poly", ("brown_eye", null, false, false) },
+                    },
+                }
+            },
+            {
+                "P04", new ModelInfo
+                {
+                    Folder = "Assets/MciTriage/Art/Patients/P04",
+                    Fbx = "testpatient004_laying.fbx", // Mixamo "Laying Sleeping", with skin
+                    Lying = true,
+                    BodyHeight = 1.68f,
+                    AnimationSpeed = 0.4f, // the clip breathes 20 times per minute, P04 should breathe 8 times
+                    Materials = new Dictionary<string, (string, string, bool, bool)>
+                    {
+                        { "p04", ("middleage_lightskinned_female_diffuse2", null, false, false) },
+                        { "female_casualsuit01", ("female_casualsuit01_diffuse", "female_casualsuit01_normal", false, true) },
+                        { "shoes06", ("shoes06_diffuse", null, false, false) },
+                        { "short03", ("short03_diffuse", null, true, true) },
+                        { "eyebrow002", ("eyebrow002", null, true, true) },
+                        { "low-poly", ("blue_eye", null, false, false) },
                     },
                 }
             },
@@ -173,6 +193,7 @@ namespace MciTriage.EditorTools
 
             var standUp = sm.AddState(FirstClipName(info), new Vector3(300, 0, 0));
             standUp.motion = first;
+            standUp.speed = info.AnimationSpeed;
             sm.defaultState = standUp;
             if (idle == null)
             {
@@ -277,6 +298,8 @@ namespace MciTriage.EditorTools
 
             // Show the start pose in the editor (matches what is shown before START).
             clip.SampleAnimation(body, 0f);
+            // Some Mixamo animations lie on a bed: move the body so that its lowest point is on the road.
+            if (lying) body.transform.position += Vector3.up * (patientRoot.position.y - WorldBounds(body).min.y);
             if (woundLeg != null) CreateBloodPool(patientRoot, body.transform, woundLeg);
 
             // Lying face down: the chest faces the ground, so the tag goes on the back instead.
@@ -426,23 +449,23 @@ namespace MciTriage.EditorTools
 
         // ------------------------------------------------------------------ pose helpers
 
-        /// <summary>Moves all bones of the main skinned mesh into its bind pose (Mixamo: T-pose, facing +Z).</summary>
+        /// <summary>Moves all bones into the bind pose (Mixamo: T-pose, facing +Z).</summary>
         private static void PutInBindPose(GameObject go)
         {
-            var smr = go.GetComponentsInChildren<SkinnedMeshRenderer>()
-                .Where(r => r.sharedMesh != null)
-                .OrderByDescending(r => r.sharedMesh.vertexCount).FirstOrDefault();
-            if (smr == null) return;
-            var bindposes = smr.sharedMesh.bindposes;
-            var index = new Dictionary<Transform, int>();
-            for (int i = 0; i < smr.bones.Length && i < bindposes.Length; i++)
-                if (smr.bones[i] != null) index[smr.bones[i]] = i;
+            // Look at all meshes: each one only knows the bones it uses (e.g. the skin has no legs under the trousers).
+            var pose = new Dictionary<Transform, Matrix4x4>();
+            foreach (var smr in go.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
+                if (smr.sharedMesh == null) continue;
+                var bindposes = smr.sharedMesh.bindposes;
+                for (int i = 0; i < smr.bones.Length && i < bindposes.Length; i++)
+                    if (smr.bones[i] != null) pose[smr.bones[i]] = smr.transform.localToWorldMatrix * bindposes[i].inverse;
+            }
 
             // Parents before children (GetComponentsInChildren is depth first).
             foreach (var t in go.GetComponentsInChildren<Transform>())
             {
-                if (!index.TryGetValue(t, out int i)) continue;
-                var world = smr.transform.localToWorldMatrix * bindposes[i].inverse;
+                if (!pose.TryGetValue(t, out var world)) continue;
                 t.SetPositionAndRotation(world.GetPosition(), world.rotation);
             }
         }

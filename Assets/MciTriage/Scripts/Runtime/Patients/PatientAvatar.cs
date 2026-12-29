@@ -27,8 +27,8 @@ namespace MciTriage.Runtime
 
         [Header("Character model (optional)")]
         [Tooltip("If set, the body is a rigged character instead of the capsule. Its animation (e.g. getting up) " +
-                 "is held on the first frame and plays once when the scenario starts. Capsule pose, breathing " +
-                 "scale and skin tint are not applied to character models.")]
+                 "is held on the first frame and plays once when the scenario starts. Capsule pose and " +
+                 "breathing scale are not applied to character models.")]
         [SerializeField] private Animator characterAnimator;
 
         private static readonly Color Skin = new Color(0.87f, 0.68f, 0.55f);
@@ -40,6 +40,7 @@ namespace MciTriage.Runtime
 
         private Material _bodyMaterial;
         private Material _tagMaterial;
+        private Material _skinMaterial; // skin of the character model
         private PatientFindings _initialFindings;
         private Vector3 _baseScale;
         private float _breathPhase;
@@ -94,6 +95,9 @@ namespace MciTriage.Runtime
                 characterAnimator.applyRootMotion = false;
                 characterAnimator.speed = 0f; // hold the first frame until the scenario starts
                 _standing = 0f;
+                // The skin mesh is named after the patient (e.g. "p04Mesh"); hair, clothes and eyes have other names.
+                foreach (var part in characterAnimator.GetComponentsInChildren<SkinnedMeshRenderer>())
+                    if (part.name.ToLower().StartsWith(PatientId.ToLower())) _skinMaterial = part.material;
             }
         }
 
@@ -129,7 +133,13 @@ namespace MciTriage.Runtime
             if (HasCharacterModel)
             {
                 // The animation drives the pose; it starts with the scenario and stops on its last frame.
-                characterAnimator.speed = session != null ? 1f : 0f;
+                // Patients who do not breathe lie still.
+                characterAnimator.speed = session != null && breathing ? 1f : 0f;
+
+                // Skin: bluish while not breathing, otherwise the normal texture (white = unchanged).
+                if (_skinMaterial != null)
+                    _skinMaterial.color = Color.Lerp(_skinMaterial.color, breathing ? Color.white : Cyanotic, dt * 1.5f);
+
                 var state = characterAnimator.GetCurrentAnimatorStateInfo(0);
                 _standing = state.IsName("StandUp") ? Mathf.Clamp01(state.normalizedTime)
                     : state.IsName("Lying") ? 0f : 1f; // lying patients keep the label low

@@ -57,6 +57,11 @@ namespace MciTriage.Tests
             FindButton("START").onClick.Invoke();
             yield return null;
             var p04 = Object.FindObjectsByType<PatientAvatar>(FindObjectsSortMode.None).Single(a => a.PatientId == "P04");
+            var animator = p04.GetComponentInChildren<Animator>();
+            var skin = p04.GetComponentsInChildren<SkinnedMeshRenderer>().Single(r => r.name.StartsWith("p04")).material;
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(0f, animator.speed, "P04 lies still while not breathing.");
+            Assert.Less(skin.color.r, 0.6f, "Bluish skin while not breathing.");
             p04.OpenPanel();
             yield return null;
             FindButton("Open airway").onClick.Invoke();
@@ -66,6 +71,11 @@ namespace MciTriage.Tests
             Assert.IsNotNull(clip);
             StringAssert.Contains("snore", clip.name);
             Assert.AreEqual(60f / 8f, clip.length, 0.01f);
+
+            // ... the animation runs and the skin gets its normal colour back.
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(1f, animator.speed);
+            Assert.Greater(skin.color.r, 0.95f, "Normal skin colour once breathing.");
         }
 
         [UnityTest]
