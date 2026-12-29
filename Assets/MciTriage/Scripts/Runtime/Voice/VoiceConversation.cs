@@ -142,16 +142,24 @@ namespace MciTriage.Runtime
         {
             yield return new WaitForSecondsRealtime(ReleaseDelay);
             int length = Microphone.IsRecording(Device) ? Microphone.GetPosition(Device) : _recording.samples;
-            Microphone.End(Device);
-
             var samples = new float[Mathf.Max(0, length) * _recording.channels];
-            if (samples.Length > 0) _recording.GetData(samples, 0);
+            if (samples.Length > 0) _recording.GetData(samples, 0); // read before End, as in whisper.unity
+            Microphone.End(Device);
             int frequency = _recording.frequency, channels = _recording.channels;
             Destroy(_recording);
 
             if (samples.Length < MinSeconds * frequency * channels)
             {
                 Error = "Too short. Hold the button while you speak.";
+                Current = State.Ready;
+                yield break;
+            }
+            // Even a quiet room has some noise. Exact zeros mean that the system blocks the microphone,
+            // so asking to repeat would not help.
+            if (samples.All(x => x == 0f))
+            {
+                Error = "The microphone delivers no signal. The system probably blocks it for Unity.";
+                Debug.LogWarning("[MCI] Voice: " + Error);
                 Current = State.Ready;
                 yield break;
             }
